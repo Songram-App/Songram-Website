@@ -47,7 +47,7 @@ const TermsPage: React.FC = () => {
             "name": "Songram",
             "url": "https://www.songram.app"
           },
-          "dateModified": "2026-03-20",
+          "dateModified": "2026-12-21",
           "publisher": {
             "@type": "Organization",
             "name": "Songram",
@@ -126,7 +126,7 @@ const TermsPage: React.FC = () => {
             <p className="text-gray-400 max-w-2xl">
               These terms govern your use of Songram's AI-powered music creation platform.
             </p>
-            <p className="text-gray-600 text-sm mt-4">Last updated: March 20, 2026</p>
+            <p className="text-gray-600 text-sm mt-4">Last updated: December 21, 2026</p>
           </motion.div>
 
           {/* Terms Sections */}
@@ -260,6 +260,22 @@ const TermsPage: React.FC = () => {
               <p className="text-gray-400 text-sm">Violation of these terms may result in account suspension or termination.</p>
             </motion.section>
 
+            {/* Community Standards */}
+            <motion.section
+              className="legal-section"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="legal-heading">Community Standards and Reporting</h2>
+
+              <div className="legal-text space-y-4">
+                <p>Songram has zero tolerance for objectionable content and abusive users. This includes harassment, bullying, hate speech, threats, sexual content involving minors, sexually explicit content, graphic violence, and content that promotes self-harm or illegal activity.</p>
+                <p>You can report any song, comment, message, or profile, and block any user, from within the app. Blocked users cannot message you or interact with your content.</p>
+                <p>We review reports within 24 hours. When content breaks these terms, we remove it and may suspend or permanently ban the user who posted it, without notice.</p>
+              </div>
+            </motion.section>
+
             {/* AI and Music Generation */}
             <motion.section
               className="legal-section"
@@ -319,6 +335,20 @@ const TermsPage: React.FC = () => {
               </div>
             </motion.section>
 
+            {/* App Store */}
+            <motion.section
+              className="legal-section"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="legal-heading">Apple App Store</h2>
+
+              <div className="legal-text space-y-4">
+                <p>If you downloaded Songram from the Apple App Store, these terms are between you and Songram, not Apple. Apple is not responsible for the app, its content, maintenance, support, or any claims relating to it, and Apple and its subsidiaries are third-party beneficiaries of these terms who may enforce them against you. Your use of the app must also follow the Apple Media Services Terms and Conditions.</p>
+              </div>
+            </motion.section>
+
             {/* Termination */}
             <motion.section
               className="legal-section"
@@ -331,7 +361,7 @@ const TermsPage: React.FC = () => {
               <p className="legal-text mb-4">Either party may terminate these terms at any time:</p>
               
               <ul className="legal-list mb-4">
-                <li><div className="legal-bullet"></div><span>You may delete your account and stop using our service</span></li>
+                <li><div className="legal-bullet"></div><span>You may delete your account at any time, in the mobile app under Settings, then Login, then Delete account, and stop using our service</span></li>
                 <li><div className="legal-bullet"></div><span>We may suspend or terminate accounts that violate these terms</span></li>
                 <li><div className="legal-bullet"></div><span>We may discontinue our service with reasonable notice</span></li>
               </ul>
