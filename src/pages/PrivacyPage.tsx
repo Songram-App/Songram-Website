@@ -200,7 +200,7 @@ const PrivacyPage: React.FC = () => {
               <ul className="legal-list mb-4">
                 <li><div className="legal-bullet"></div><span><strong className="text-white">Auth0 (Okta):</strong> account sign-in and security</span></li>
                 <li><div className="legal-bullet"></div><span><strong className="text-white">Google and Apple:</strong> optional sign-in with your Google or Apple account</span></li>
-                <li><div className="legal-bullet"></div><span><strong className="text-white">Microsoft Azure and Google Cloud:</strong> hosting, file storage, databases, and AI processing</span></li>
+                <li><div className="legal-bullet"></div><span><strong className="text-white">Microsoft Azure:</strong> hosting, file storage, databases, and AI processing</span></li>
                 <li><div className="legal-bullet"></div><span><strong className="text-white">Pusher:</strong> real-time delivery of messages and activity</span></li>
                 <li><div className="legal-bullet"></div><span><strong className="text-white">Apple Push Notification service:</strong> delivering notifications to your device</span></li>
                 <li><div className="legal-bullet"></div><span><strong className="text-white">Stripe:</strong> payments, subscriptions, and tips</span></li>
@@ -224,7 +224,7 @@ const PrivacyPage: React.FC = () => {
               <div className="legal-text space-y-4">
                 <p>We keep your information for as long as your account is open. Messages and content you delete are removed from your account straight away.</p>
                 <p>You can delete your account at any time. In the mobile app, go to Settings, then Login, then Delete account. On the web, contact us at <a href="mailto:team@songram.app" className="text-primary-400 hover:text-primary-300 transition-colors">team@songram.app</a>. Deleting your account cancels any active subscription and permanently deletes your profile, songs, projects, comments, messages, uploaded files, and sign-in.</p>
-                <p>Copies may remain in encrypted backups and logs for up to 30 days before they are overwritten. We may keep limited records longer where the law requires it, such as payment records for tax purposes.</p>
+                <p>Copies may remain in encrypted backups and security logs for up to one year before they are deleted. They are not used for any other purpose in that time. We may keep limited records longer where the law requires it, such as payment records for tax purposes.</p>
               </div>
             </motion.section>
 
