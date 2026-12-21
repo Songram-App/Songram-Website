@@ -465,6 +465,7 @@ const TermsPage: React.FC = () => {
               <ul className="space-y-3">
                 <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
                 <li><Link to="/terms" className="text-primary-400 text-sm">Terms of Service</Link></li>
+                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors text-sm">Support</Link></li>
                 <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
               </ul>
             </div>
