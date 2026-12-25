@@ -3,10 +3,12 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { IoHome, IoMusicalNotes } from 'react-icons/io5';
 import SEO from '../components/SEO';
+import Layout from '../components/Layout';
 
 const NotFoundPage: React.FC = () => {
   return (
-    <div className="min-h-screen text-white flex items-center justify-center px-4">
+    <Layout>
+      <div className="flex min-h-[70vh] items-center justify-center px-4 pb-16 pt-36">
       <SEO
         title="Page Not Found - Songram"
         description="The page you're looking for doesn't exist. Return to Songram to create and share music."
@@ -43,6 +45,7 @@ const NotFoundPage: React.FC = () => {
         </Link>
       </motion.div>
     </div>
+    </Layout>
   );
 };
 

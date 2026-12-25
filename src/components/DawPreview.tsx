@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   IoAdd,
-  IoCloudUpload,
   IoPause,
   IoPlay,
   IoSparkles,
@@ -47,6 +46,104 @@ const formatTime = (seconds: number): string => {
     .padStart(2, '0');
   return `${mins}:${secs}`;
 };
+
+const formatClock = (seconds: number): string => {
+  const safe = Math.max(0, seconds);
+  return `${formatTime(safe)}.${Math.floor((safe % 1) * 10)}`;
+};
+
+/** Three bouncing bars that show a track is sounding. */
+const LevelMeter: React.FC<{ active: boolean }> = ({ active }) => (
+  <span className="flex h-3.5 items-end gap-[2px]" aria-hidden>
+    {[0, 1, 2].map((bar) => (
+      <span
+        key={bar}
+        className={`w-[3px] rounded-full ${active ? 'meter-bar bg-emerald-400' : 'h-[3px] bg-transparent'}`}
+        style={active ? { animationDelay: `${bar * 0.14}s` } : undefined}
+      />
+    ))}
+  </span>
+);
+
+/** A short, soft room: decaying stereo noise, made once per page. */
+function makeRoomImpulse(context: BaseAudioContext, seconds = 1.6): AudioBuffer {
+  const length = Math.floor(context.sampleRate * seconds);
+  const impulse = context.createBuffer(2, length, context.sampleRate);
+  for (let channel = 0; channel < 2; channel += 1) {
+    const data = impulse.getChannelData(channel);
+    for (let i = 0; i < length; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3);
+    }
+  }
+  return impulse;
+}
+
+/**
+ * The preview's sound: every track feeds a bus with two paths, the dry mix
+ * and an "enhanced" one (warmth, less mud, air, glue compression, a little
+ * width and a room). Enhance crossfades between them so it can be A/B'd.
+ */
+interface EnhanceGraph {
+  context: AudioContext;
+  dry: GainNode;
+  wet: GainNode;
+  room: GainNode;
+}
+
+function buildEnhanceGraph(elements: HTMLAudioElement[]): EnhanceGraph | null {
+  const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!Context) return null;
+  const context = new Context();
+  const bus = context.createGain();
+  elements.forEach((element) => context.createMediaElementSource(element).connect(bus));
+
+  const dry = context.createGain();
+  bus.connect(dry).connect(context.destination);
+
+  const warmth = context.createBiquadFilter();
+  warmth.type = 'lowshelf';
+  warmth.frequency.value = 140;
+  warmth.gain.value = 5;
+  const mud = context.createBiquadFilter();
+  mud.type = 'peaking';
+  mud.frequency.value = 380;
+  mud.Q.value = 1;
+  mud.gain.value = -3;
+  const air = context.createBiquadFilter();
+  air.type = 'highshelf';
+  air.frequency.value = 7500;
+  air.gain.value = 6;
+  const glue = context.createDynamicsCompressor();
+  glue.threshold.value = -20;
+  glue.ratio.value = 3;
+  glue.attack.value = 0.01;
+  glue.release.value = 0.2;
+  const makeup = context.createGain();
+  makeup.gain.value = 1.25;
+
+  // A touch of width: the sides are delayed a few milliseconds apart.
+  const splitter = context.createChannelSplitter(2);
+  const merger = context.createChannelMerger(2);
+  const leftDelay = context.createDelay();
+  const rightDelay = context.createDelay();
+  leftDelay.delayTime.value = 0;
+  rightDelay.delayTime.value = 0.012;
+
+  const wet = context.createGain();
+  wet.gain.value = 0;
+  bus.connect(warmth).connect(mud).connect(air).connect(glue).connect(makeup).connect(splitter);
+  splitter.connect(leftDelay, 0).connect(merger, 0, 0);
+  splitter.connect(rightDelay, 1).connect(merger, 0, 1);
+  merger.connect(wet).connect(context.destination);
+
+  const reverb = context.createConvolver();
+  reverb.buffer = makeRoomImpulse(context);
+  const room = context.createGain();
+  room.gain.value = 0;
+  makeup.connect(reverb).connect(room).connect(context.destination);
+
+  return { context, dry, wet, room };
+}
 
 const createWaveform = (seed: number): number[] =>
   Array.from({ length: 30 }, (_, index) => {
@@ -100,6 +197,10 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
   const [assistantReferences, setAssistantReferences] = useState<string[]>([]);
   const [isAssistantDropActive, setIsAssistantDropActive] = useState(false);
   const [dragGhost, setDragGhost] = useState<DragGhostState | null>(null);
+  const [enhanced, setEnhanced] = useState(false);
+  const [enhancing, setEnhancing] = useState(false);
+  const [showSignup, setShowSignup] = useState(false);
+  const graphRef = useRef<EnhanceGraph | null>(null);
 
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const assistantDropRef = useRef<HTMLDivElement | null>(null);
@@ -180,7 +281,35 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
     [isPlaying, syncAudioToTimeline],
   );
 
+  const ensureGraph = useCallback(() => {
+    if (!graphRef.current) {
+      try {
+        graphRef.current = buildEnhanceGraph(Object.values(audioRefs.current));
+      } catch {
+        graphRef.current = null;
+      }
+    }
+    void graphRef.current?.context.resume().catch(() => undefined);
+    return graphRef.current;
+  }, []);
+
+  const applyEnhance = useCallback(
+    (on: boolean) => {
+      const graph = ensureGraph();
+      setEnhanced(on);
+      if (!graph) return;
+      const now = graph.context.currentTime;
+      graph.dry.gain.setTargetAtTime(on ? 0 : 1, now, 0.12);
+      graph.wet.gain.setTargetAtTime(on ? 1 : 0, now, 0.12);
+      graph.room.gain.setTargetAtTime(on ? 0.32 : 0, now, 0.2);
+    },
+    [ensureGraph],
+  );
+
+  useEffect(() => () => void graphRef.current?.context.close().catch(() => undefined), []);
+
   const togglePlayPause = useCallback(() => {
+    ensureGraph();
     setIsPlaying((previous) => {
       const next = !previous;
       if (next) {
@@ -192,7 +321,23 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
       }
       return next;
     });
-  }, [playheadSeconds, syncAudioToTimeline]);
+  }, [ensureGraph, playheadSeconds, syncAudioToTimeline]);
+
+  const startEnhance = useCallback(() => {
+    if (enhancing) return;
+    if (enhanced) {
+      applyEnhance(false);
+      return;
+    }
+    setEnhancing(true);
+    if (!isPlaying) togglePlayPause();
+    window.setTimeout(() => {
+      applyEnhance(true);
+      setEnhancing(false);
+      // Let them hear it for a moment, then invite them to do it to their own songs.
+      window.setTimeout(() => setShowSignup(true), 2500);
+    }, 900);
+  }, [applyEnhance, enhanced, enhancing, isPlaying, togglePlayPause]);
 
   const toggleMuteTrack = useCallback((trackId: string) => {
     setTracks((previous) =>
@@ -449,23 +594,43 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
   };
 
   return (
-    <div className="relative rounded-[1.4rem] bg-gradient-to-br from-black to-zinc-950 p-2 sm:p-3 shadow-2xl shadow-black/50">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-16 left-1/3 h-36 w-36 rounded-full bg-purple-500/20 blur-3xl" />
-        <div className="absolute -bottom-20 right-6 h-44 w-44 rounded-full bg-violet-400/10 blur-3xl" />
-      </div>
+    <div className="relative">
+      <div className="relative overflow-hidden rounded-[1.25rem] bg-[#0b0a10]/95 backdrop-blur-xl">
+        {/* Window title bar */}
+        <div className="flex items-center gap-3 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57]/90" />
+            <span className="h-3 w-3 rounded-full bg-[#febc2e]/90" />
+            <span className="h-3 w-3 rounded-full bg-[#28c840]/90" />
+          </span>
+          <span className="mx-auto text-xs font-medium text-white/55">
+            Late Night Drive <span className="text-white/25">· Songram Studio</span>
+          </span>
+          {/* Balances the traffic lights so the title stays centred. */}
+          <span className="w-[42px]" aria-hidden />
+        </div>
 
-      <div className="relative rounded-[1.1rem] border border-white/10 bg-black/70 backdrop-blur-xl">
-        <div className="flex flex-col gap-3 border-b border-white/10 px-3 py-3 sm:px-4">
+        <div className="flex flex-col gap-3 border-b border-white/[0.07] px-3 py-3 sm:px-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={togglePlayPause}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-primary-500/80"
+              className={`group relative inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition ${
+                isPlaying ? 'bg-gradient-primary shadow-glow' : 'bg-white text-black hover:scale-105'
+              }`}
               aria-label={isPlaying ? 'Pause playback' : 'Play playback'}
             >
-              {isPlaying ? <IoPause size={20} /> : <IoPlay size={20} className="ml-0.5" />}
+              {!isPlaying && <span className="absolute inset-0 animate-ping rounded-full bg-white/30" aria-hidden />}
+              {isPlaying ? <IoPause size={20} /> : <IoPlay size={20} className="relative ml-0.5 text-black" />}
             </button>
+
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/60 px-3.5 py-1.5 font-mono text-sm tabular-nums">
+              <span className="text-white">{formatClock(playheadSeconds)}</span>
+              <span className="hidden text-white/25 sm:inline">/ {formatTime(TIMELINE_SECONDS)}</span>
+              <span className="hidden h-4 w-px bg-white/10 sm:inline-block" />
+              <span className="hidden text-xs text-white/50 sm:inline">120 BPM</span>
+              <span className="hidden text-xs text-white/50 sm:inline">C minor</span>
+            </div>
 
             <button
               type="button"
@@ -479,16 +644,47 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
             <div className="ml-auto flex items-center gap-2">
               <button
                 type="button"
-                onClick={onRequestSignup}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-3 py-2 text-xs font-semibold text-white shadow-glow transition hover:brightness-110"
+                onClick={startEnhance}
+                aria-pressed={enhanced}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  enhanced
+                    ? 'bg-gradient-primary text-white shadow-glow'
+                    : 'border border-primary-400/40 bg-primary-500/10 text-primary-100 hover:bg-primary-500/20'
+                }`}
               >
-                <IoCloudUpload size={16} />
-                Publish
+                <IoSparkles size={15} className={enhancing ? 'animate-spin' : ''} />
+                {enhancing ? 'Enhancing…' : enhanced ? 'Enhanced · tap to compare' : 'Enhance'}
               </button>
             </div>
           </div>
 
         </div>
+
+        <AnimatePresence>
+          {showSignup && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden border-b border-white/[0.07]"
+            >
+              <div className="flex flex-wrap items-center gap-3 bg-gradient-to-r from-primary-500/15 via-fuchsia-500/10 to-transparent px-4 py-3">
+                <IoSparkles className="text-primary-300" aria-hidden />
+                <p className="text-sm text-white/80">
+                  <span className="font-semibold text-white">That's the AI polish.</span> Make an account to enhance your own songs.
+                </p>
+                <div className="ml-auto flex items-center gap-2">
+                  <button type="button" onClick={() => setShowSignup(false)} className="rounded-full px-3 py-1.5 text-xs text-white/55 hover:text-white">
+                    Keep listening
+                  </button>
+                  <a href="https://songram.app/login" className="btn-primary !px-4 !py-1.5 !text-xs">
+                    Sign up free
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[1fr_230px]">
           <div
@@ -520,7 +716,11 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
                   <audio ref={(node) => setTrackAudioRef(track.id, node)} src={track.filePath} />
 
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-sm font-medium text-white">{track.name}</span>
+                    <span className="flex items-center gap-2.5 text-sm font-medium text-white">
+                      <span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-br ${track.colorClass}`} />
+                      {track.name}
+                      <LevelMeter active={isAudible} />
+                    </span>
                     <button
                       type="button"
                       onClick={() => toggleMuteTrack(track.id)}
@@ -584,7 +784,7 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
                           );
                         }
                       }}
-                      className={`absolute inset-y-1 cursor-grab rounded-md border border-white/20 bg-gradient-to-r ${track.colorClass} px-2 active:cursor-grabbing`}
+                      className={`absolute inset-y-1 cursor-grab rounded-md border bg-gradient-to-r ${track.colorClass} px-2 transition-shadow duration-500 active:cursor-grabbing ${enhanced ? 'border-white/50 shadow-[0_0_22px_rgba(192,132,252,0.55)]' : 'border-white/20'}`}
                       style={{ left: `${clipLeft}%`, width: `${clipWidth}%` }}
                       whileHover={{ y: -1, scale: 1.01 }}
                       animate={
@@ -623,7 +823,7 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
           <aside className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
             <div>
               <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500">Mixer</h3>
-              <p className="mt-1 text-sm text-gray-300">Touch controls tuned for demo mode.</p>
+              <p className="mt-1 text-sm text-gray-300">Balance the parts, or mute one.</p>
             </div>
 
             {tracks.map((track) => (
@@ -670,16 +870,17 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-gray-400">Music Assistant</h3>
                 <p className="mt-1 text-sm text-gray-300">
-                  Drag a clip here, then ask AI what to improve.
+                  Drag a clip here and ask for a change, or press Enhance to hear the AI polish the mix.
                 </p>
               </div>
               <button
                 type="button"
-                onClick={onRequestSignup}
+                onClick={startEnhance}
+                aria-pressed={enhanced}
                 className="inline-flex items-center gap-2 rounded-xl border border-primary-400/40 bg-primary-500/10 px-3 py-2 text-xs font-semibold text-primary-200 transition hover:bg-primary-500/20"
               >
                 <IoSparkles size={14} />
-                Enhance
+                {enhanced ? 'Undo enhance' : 'Enhance'}
               </button>
             </div>
 

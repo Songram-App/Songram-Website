@@ -1,41 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  IoClose, 
-  IoMenu, 
-  IoPlay,
-  IoPause,
-  IoHeart, 
-  IoChatbubble,
-  IoLogoInstagram,
-  IoLogoTiktok,
-  IoLogoLinkedin,
-  IoLogoApple,
-  IoLogoAndroid,
-  IoLogoWindows,
-  IoPhonePortrait,
-} from 'react-icons/io5';
+import { IoClose, IoPlay, IoPause, IoHeart, IoChatbubble, IoLogoApple, IoLogoAndroid, IoLogoWindows, IoPhonePortrait } from 'react-icons/io5';
 import validator from 'validator';
-import XLogo from '../components/XLogo';
 import DawPreview from '../components/DawPreview';
 import SEO from '../components/SEO';
-
+import Layout, { ClosingCta } from '../components/Layout';
 
 // Import videos from assets
 import CreateSectionVideo from '../assets/videos/Create Section Video_compressed.mp4';
 import HomeFeedVideo from '../assets/videos/Home Feed Section Video.mp4';
 import SearchSectionVideo from '../assets/videos/Search Section Video.mp4';
 import ProfileSectionVideo from '../assets/videos/Profile Section Video.mp4';
+import StudioClips from '../components/StudioClips';
 
 const WelcomePage: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
-  const [showBetaBanner, setShowBetaBanner] = useState(true);
   
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [modalVideoIndex] = useState(0);
@@ -50,12 +33,6 @@ const WelcomePage: React.FC = () => {
     { src: SearchSectionVideo, name: 'Search' },
     { src: ProfileSectionVideo, name: 'Profile' }
   ];
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const modalVideo = modalVideoRef.current;
@@ -109,7 +86,7 @@ const WelcomePage: React.FC = () => {
       plays: "23K",
       cover:
         "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo - album cover.jpg",
-      audio: "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo - audio.wav",
+      audio: "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo- audio.wav",
     },
     {
       title: "Pink Sounds in Space",
@@ -161,15 +138,8 @@ const WelcomePage: React.FC = () => {
     };
   }, []);
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/team', label: 'Team' },
-    { path: '/pricing', label: 'Pricing' },
-  ];
-
   return (
-    <div className="min-h-screen">
+    <Layout>
       <SEO
         title="Songram | Music Creation & Social Platform for Artists"
         description="Turn ideas into complete songs instantly. AI generates vocals, beats & lyrics from your description. No music experience needed. Start free."
@@ -177,112 +147,11 @@ const WelcomePage: React.FC = () => {
         url="https://www.songram.app"
       />
       
-      {/* Beta Testing Banner */}
-      <AnimatePresence>
-        {showBetaBanner && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="fixed top-0 left-0 right-0 z-[60] bg-gray-900/95 backdrop-blur-sm border-b border-white/5 text-white"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-              <div className="flex items-center justify-center">
-                <span className="text-sm font-normal text-gray-300 text-center">
-                  Beta Testing
-                </span>
-                <button
-                  onClick={() => setShowBetaBanner(false)}
-                  className="absolute right-4 p-1 hover:bg-white/10 rounded-lg transition-colors"
-                  aria-label="Close banner"
-                >
-                  <IoClose size={18} />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Navigation */}
-      <nav className={`fixed ${showBetaBanner ? 'top-[44px]' : 'top-0'} left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'navbar-blur' : 'bg-transparent'
-      }`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <motion.div 
-              className="flex items-center space-x-2"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Link to="/" className="flex items-center space-x-2">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-xl font-bold text-gradient glow-text font-satoshi">Songram</span>
-              </Link>
-            </motion.div>
-
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link 
-                  key={link.path}
-                  to={link.path} 
-                  className="text-sm text-gray-300 hover:text-white transition-colors duration-200"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link to={'https://songram.app/login'} className="btn-primary">
-                Get Started
-              </Link>
-            </div>
-
-            <div className="md:hidden">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 transition-colors"
-              >
-                {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div 
-              className="md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-            >
-              <div className="px-4 py-6 space-y-4">
-                {navLinks.map((link) => (
-                  <Link 
-                    key={link.path}
-                    to={link.path} 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block py-2 text-gray-300 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Link
-                  to={'https://songram.app/login'}
-                  className="w-full btn-primary mt-4 block text-center"
-                >
-                  Get Started
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
 
       {/* Hero Section */}
-      <section className={`${showBetaBanner ? 'pt-32 sm:pt-36' : 'pt-24 sm:pt-28'} pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-[90vh] flex flex-col justify-center transition-all duration-300`}>
+      <section className={`pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-[80vh] sm:min-h-[90vh] flex flex-col justify-center transition-all duration-300`}>
         {/* Animated floating album covers background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none [mask-image:linear-gradient(to_bottom,black_65%,transparent)]">
           {/* Gradient overlay to fade out images - lighter to show more */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D12]/50 via-[#0D0D12]/30 to-[#0D0D12]/80 z-10"></div>
           
@@ -328,24 +197,24 @@ const WelcomePage: React.FC = () => {
         </div>
 
         <div className="max-w-4xl mx-auto relative z-20 text-center">
-          <motion.h1 
-            className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-[1.15] text-white font-display tracking-tight"
+          <motion.h1
+            className="display-title mb-7 !leading-[0.98] sm:!text-7xl lg:!text-[6.5rem]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Instagram, 
-            <span className="text-gradient block leading-[1.15] pb-[0.12em]">but for songs</span>
+            Instagram,
+            <em className="block pb-[0.1em]">but for songs.</em>
           </motion.h1>
           
           <motion.p 
-            className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed font-satoshi"
+            className="text-lg sm:text-xl text-white/65 mb-10 max-w-2xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Create music with the support of agentic AI and <span className="text-gradient font-medium">keep your creativity.</span>
-        
+            Make songs in a full studio, finish them with an AI co-producer that follows your lead, and share them with listeners who
+            love new music.
           </motion.p>
           
           <motion.div 
@@ -354,18 +223,18 @@ const WelcomePage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Link to={'https://songram.app/login'} className="btn-primary px-6 py-3">
-              Start Creating
-            </Link>
-            <a href="#features" className="btn-secondary px-6 py-3">
-              Learn More
+            <a href="https://songram.app/login" className="btn-primary !px-7 !py-3 !text-[15px]">
+              Start creating
             </a>
+            <Link to="/studio" className="btn-secondary !px-7 !py-3 !text-[15px]">
+              Explore the Studio
+            </Link>
           </motion.div>
         </div>
       </section>
 
       {/* DAW Preview Section */}
-      <section className="pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
@@ -373,13 +242,50 @@ const WelcomePage: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="text-center mb-8">
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-medium">Try our studio</p>
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <p className="eyebrow mb-4">Try the Studio</p>
+              <h2 className="section-heading">
+                Press play. <span className="text-gradient">It&apos;s all yours.</span>
+              </h2>
+              <p className="mt-4 text-white/60">
+                A small taste of the real thing. Play the song, mute a part, move the faders, and drag a clip into the assistant.
+              </p>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 p-2 rounded-2xl overflow-hidden">
-              <DawPreview onRequestSignup={() => setShowSignupModal(true)} />
+            <div className="relative">
+              <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 rounded-[3rem] bg-gradient-to-b from-primary-500/25 via-fuchsia-500/10 to-transparent blur-3xl" aria-hidden />
+              <div className="relative rounded-[1.4rem] bg-gradient-to-b from-white/20 via-white/[0.06] to-white/[0.02] p-px shadow-[0_40px_120px_-30px_rgba(124,58,237,0.55)]">
+                <DawPreview onRequestSignup={() => setShowSignupModal(true)} />
+              </div>
+            </div>
+            <ul className="mt-8 flex flex-wrap justify-center gap-2 text-xs text-white/55">
+              {['Multitrack timeline', 'MIDI & piano roll', 'Beat Maker', 'Sampler', '10 effects', 'Mastering', 'AI co-producer'].map((chip) => (
+                <li key={chip} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 text-center">
+              <Link to="/studio" className="text-sm font-medium text-primary-300 hover:text-primary-200">
+                See everything the Studio can do →
+              </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Studio demo: a real session, recorded in the app */}
+      <section className="px-4 pb-20 sm:px-6 lg:px-8" aria-labelledby="studio-demo-title">
+        <div className="mx-auto max-w-6xl">
+          <motion.div className="mb-10 text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <p className="eyebrow mb-3">See it in action</p>
+            <h2 id="studio-demo-title" className="display-title !text-3xl sm:!text-5xl">
+              From an idea <em>to a mix</em> in a minute.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-gray-400">
+              One real session in the Songram Studio, step by step: from an empty project to a mixed beat.
+            </p>
+          </motion.div>
+          <StudioClips />
         </div>
       </section>
 
@@ -399,7 +305,7 @@ const WelcomePage: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider mt-4">Your sound</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider mt-4">Your sound</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Write the melody your way</h4>
                 </div>
                 {/* BPM card — square */}
@@ -415,17 +321,17 @@ const WelcomePage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your tempo</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your tempo</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Set the pace</h4>
                 </div>
               </div>
               <div className="space-y-3 sm:space-y-4 pt-8">
                 {/* Key signature card — square */}
-                <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col aspect-square overflow-hidden">
+                <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 sm:p-5 flex flex-col min-h-[190px] sm:aspect-square sm:overflow-hidden">
                   <div className="flex-1 flex flex-col justify-center">
-                    <div className="text-4xl font-bold text-gradient leading-none mb-1">C♯</div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wider mb-4">Minor</div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="text-3xl sm:text-4xl font-bold text-gradient leading-none mb-1">C♯</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wider mb-3 sm:mb-4">Minor</div>
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-3">
                       {['C♯','D♯','E','F♯','G♯','A','B'].map((n, i) => (
                         <span key={i} className={`text-[10px] px-2 py-0.5 rounded-full border ${i === 0 ? 'border-primary-500/50 text-primary-400 bg-primary-500/10' : 'border-zinc-700 text-gray-500'}`}>
                           {n}
@@ -433,7 +339,7 @@ const WelcomePage: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your key</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your key</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Compose without limits</h4>
                 </div>
                 {/* Spectrum analyzer card — tall */}
@@ -454,7 +360,7 @@ const WelcomePage: React.FC = () => {
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your frequency</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your frequency</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Sounds purely yours</h4>
                 </div>
               </div>
@@ -467,7 +373,7 @@ const WelcomePage: React.FC = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h2 className="section-heading mb-6">
                   Music is human.
                   <span className="text-gradient block">AI just helps you express it.</span>
                 </h2>
@@ -491,12 +397,12 @@ const WelcomePage: React.FC = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="section-heading mb-4">
               Everything you need to
               <span className="text-gradient block">make your next hit</span>
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-              From first idea to viral moment, Songram is your creative home.
+              From first idea to viral moment, Songram is your creative home. Connect Apple Music to share the songs, albums and playlists you love, too.
             </p>
           </motion.div>
 
@@ -631,7 +537,7 @@ const WelcomePage: React.FC = () => {
           >
             <div>
               <p className="text-[11px] text-primary-400 uppercase tracking-widest font-mono mb-3">AI Engine</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
+              <h2 className="section-heading">
                 Your AI co-producer
                 <span className="text-gradient block">that actually thinks</span>
               </h2>
@@ -688,7 +594,7 @@ const WelcomePage: React.FC = () => {
             viewport={{ once: true }}
           >
             <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              <h2 className="section-heading mb-3">
                 Ideas in. Music out.
               </h2>
               <p className="text-gray-400 max-w-lg mx-auto">
@@ -752,172 +658,50 @@ const WelcomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Desktop + Mobile App Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Take Songram beyond the browser
-            </h2>
-            <p className="text-gray-400 max-w-xl mx-auto mb-8">
-              Download Songram for desktop, with mobile apps coming soon.
+      {/* Download */}
+      <section id="download" className="scroll-mt-28 py-24 px-5 sm:px-8">
+        <motion.div
+          className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <div>
+            <p className="eyebrow mb-4">Everywhere you make music</p>
+            <h2 className="section-heading">Coming to your desktop and phone.</h2>
+            <p className="mt-4 max-w-md text-white/60">
+              The full studio runs in your browser today. Apps for macOS, Windows, iPhone, iPad and Android are on the way, bringing
+              your feed, your songs and the Studio with you.
             </p>
-            
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center mb-6">
-              <a
-                href="https://github.com/Songram-App/Songram-POC/releases/latest/download/Songram-macOS-Apple-Silicon.zip"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 transition-colors hover:border-primary-400/60 hover:bg-white/10"
-              >
-                <IoLogoApple size={20} />
-                <div className="text-left">
-                  <div className="text-[10px] text-gray-500">Download for</div>
-                  <div className="font-medium text-sm">macOS</div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              { icon: <IoLogoApple size={22} />, label: 'macOS', note: 'Coming soon' },
+              { icon: <IoLogoWindows size={20} />, label: 'Windows', note: 'Coming soon' },
+              { icon: <IoPhonePortrait size={20} />, label: 'iPhone & iPad', note: 'Coming soon' },
+              { icon: <IoLogoAndroid size={20} />, label: 'Android', note: 'Coming soon' },
+            ].map((item) => {
+              const body = (
+                <>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/[0.06] text-white/85">{item.icon}</span>
+                  <span className="text-left">
+                    <span className="block text-[11px] uppercase tracking-[0.16em] text-white/40">{item.note}</span>
+                    <span className="block font-medium text-white">{item.label}</span>
+                  </span>
+                </>
+              );
+              return (
+                <div key={item.label} className="surface flex items-center gap-4 p-4">
+                  {body}
                 </div>
-              </a>
-              
-              <a
-                href="https://github.com/Songram-App/Songram-POC/releases/latest/download/Songram-Windows-x64-Setup.exe"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 transition-colors hover:border-primary-400/60 hover:bg-white/10"
-              >
-                <IoLogoWindows size={20} />
-                <div className="text-left">
-                  <div className="text-[10px] text-gray-500">Download for</div>
-                  <div className="font-medium text-sm">Windows</div>
-                </div>
-              </a>
-
-              <button 
-                disabled
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-400 cursor-not-allowed"
-              >
-                <IoPhonePortrait size={20} />
-                <div className="text-left">
-                  <div className="text-[10px] text-gray-500">Coming soon on</div>
-                  <div className="font-medium text-sm">iOS</div>
-                </div>
-              </button>
-
-              <button 
-                disabled
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-400 cursor-not-allowed"
-              >
-                <IoLogoAndroid size={20} />
-                <div className="text-left">
-                  <div className="text-[10px] text-gray-500">Coming soon on</div>
-                  <div className="font-medium text-sm">Android</div>
-                </div>
-              </button>
-            </div>
-            
-            <p className="text-sm text-gray-500">
-              Songram is live in beta on web. <Link to={'https://songram.app/login'} className="text-primary-400 hover:text-primary-300 underline underline-offset-2">Start creating now</Link>.
-            </p>
-          </motion.div>
-        </div>
+              );
+            })}
+          </div>
+        </motion.div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            className="text-center bg-zinc-900/50 border border-zinc-800 rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-14 relative overflow-hidden"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent pointer-events-none"></div>
-            
-            <div className="relative">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
-                Ready to make your next hit?
-              </h2>
-              <p className="text-gray-400 mb-6 max-w-md mx-auto text-sm sm:text-base">
-                Songram is live in beta. Start creating with agentic AI now.
-              </p>
-              <Link to={'https://songram.app/login'} className="btn-primary inline-block">
-                Start Creating
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-lg font-bold text-gradient font-satoshi">Songram</span>
-              </div>
-              <p className="text-gray-400 mb-6 max-w-md text-sm">
-                The AI-powered music creation platform where creativity meets technology.
-              </p>
-              <div className="flex space-x-3">
-                <a href="https://www.instagram.com/songram.app/" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-pink-400 hover:bg-white/10 transition-all">
-                  <IoLogoInstagram size={18} />
-                </a>
-                <a href="https://www.tiktok.com/@songram.app" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all">
-                  <IoLogoTiktok size={18} />
-                </a>
-                <a href="https://x.com/Songram_App" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all">
-                  <XLogo size={18} />
-                </a>
-                <a href="https://www.linkedin.com/company/songram/?viewAsMember=true" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-blue-400 hover:bg-white/10 transition-all">
-                  <IoLogoLinkedin size={18} />
-                </a>
-              </div>
-              <div className="mt-6">
-                <a href="https://www.producthunt.com/products/songram?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-songram" target="_blank" rel="noopener noreferrer">
-                  <img alt="Songram - Instagram, but for songs. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1237892&theme=light&t=1788243947145" />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Product</h4>
-              <ul className="space-y-3">
-                <li><a href="#features" className="text-gray-400 hover:text-white transition-colors text-sm">Features</a></li>
-                <li><Link to="/pricing" className="text-gray-400 hover:text-white transition-colors text-sm">Pricing</Link></li>
-                <li><Link to="/faq" className="text-gray-400 hover:text-white transition-colors text-sm">FAQ</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
-                <li><Link to="/team" className="text-gray-400 hover:text-white transition-colors text-sm">Team</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</Link></li>
-                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors text-sm">Support</Link></li>
-                <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 mt-10 sm:mt-12 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
-            <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Songram. All rights reserved.</p>
-            <p className="text-gray-500 text-sm mt-2 sm:mt-0">Made with passion for music creators</p>
-          </div>
-        </div>
-      </footer>
+      <ClosingCta title="Ready to make your next song?" text="Start in your browser in seconds. Your first credits are on us every day." />
 
       {/* Signup Modal */}
       <AnimatePresence>
@@ -956,7 +740,7 @@ const WelcomePage: React.FC = () => {
               ) : (
                 <>
                   <h3 className="text-xl font-bold text-white mb-2">Get Songram Updates</h3>
-                  <p className="text-gray-400 mb-6 text-sm">Songram is live in beta. Enter your email for feature drops and release notes.</p>
+                  <p className="text-gray-400 mb-6 text-sm">Get feature drops and release notes in your inbox.</p>
                   
                   <form 
                     action="https://app.us18.list-manage.com/subscribe/post?u=6672acc5c2e3d9aa757c7ab19&id=83ae707f97&f_id=004ea5e6f0"
@@ -1023,7 +807,7 @@ const WelcomePage: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </Layout>
   );
 };
 

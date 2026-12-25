@@ -1,30 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  IoClose, 
-  IoMenu,
-  IoLogoInstagram,
-  IoLogoTiktok
-} from 'react-icons/io5';
+import { IoClose } from 'react-icons/io5';
 import validator from 'validator';
-import XLogo from '../components/XLogo';
 import SEO from '../components/SEO';
-
+import Layout, { PageHero } from '../components/Layout';
 
 const AboutPage: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,90 +34,19 @@ const AboutPage: React.FC = () => {
     }
   };
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/team', label: 'Team' },
-    { path: '/pricing', label: 'Pricing' },
-  ];
-
   return (
-    <div className="min-h-screen">
+    <Layout>
       <SEO
         title="About Songram - AI Music Creation Platform"
         description="Create complete songs in minutes with AI. No music experience needed. Generate vocals, beats, and lyrics from a simple description. Try free today."
         keywords="AI music generator, create songs online, music creation app, AI song maker, beat maker, lyrics generator, music production"
         url="https://www.songram.app/about"
       />
-      {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'navbar-blur' : 'bg-transparent'
-      }`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <motion.div className="flex items-center space-x-2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-              <Link to="/" className="flex items-center space-x-2">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-xl font-bold text-gradient glow-text font-satoshi">Songram</span>
-              </Link>
-            </motion.div>
-
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link key={link.path} to={link.path} 
-                  className={`text-sm transition-colors ${link.path === '/about' ? 'text-primary-400' : 'text-gray-300 hover:text-white'}`}>
-                  {link.label}
-                </Link>
-              ))}
-              <Link to={'https://songram.app/login'} className="btn-primary">Get Started</Link>
-            </div>
-
-            <div className="md:hidden">
-              <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 rounded-xl bg-white/5 text-gray-300">
-                {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div className="md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10"
-              initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-              <div className="px-4 py-6 space-y-4">
-                {navLinks.map((link) => (
-                  <Link key={link.path} to={link.path} onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 ${link.path === '/about' ? 'text-primary-400' : 'text-gray-300'}`}>
-                    {link.label}
-                  </Link>
-                ))}
-                <Link to={'https://songram.app/login'} className="w-full btn-primary mt-4 block text-center">
-                  Get Started
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      {/* Main Content */}
-      <main className="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+      <PageHero width="max-w-5xl" eyebrow="About Songram" title={<>Ideas become songs.<br /><em>No experience needed.</em></>} intro="Songram is a music studio, community and AI co-producer in one place. We build tools so anyone can make real music, whether it is your first song or your hundredth.">
+        <a href="https://songram.app/login" className="btn-primary !px-6 !py-3">Start creating</a>
+      </PageHero>
+      <div className="pb-24 pt-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          {/* Hero */}
-          <motion.div className="mb-32" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-8">
-              Ideas become songs.<br />
-              No experience needed.
-            </h1>
-            <p className="text-xl sm:text-2xl text-gray-400 max-w-3xl leading-relaxed">
-              Songram is a music creation platform that turns imagination into sound. We're building tools so anyone can make real music—whether it's your first song or your hundredth.
-            </p>
-            <div className="mt-10">
-              <Link to={'https://songram.app/login'} className="text-white hover:text-primary-400 transition-colors text-lg">
-                Start creating →
-              </Link>
-            </div>
-          </motion.div>
 
           {/* Our Story Section */}
           <motion.section className="mb-32" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
@@ -188,64 +103,7 @@ const AboutPage: React.FC = () => {
             </div>
           </motion.section>
         </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-lg font-bold text-gradient font-satoshi">Songram</span>
-              </div>
-              <p className="text-gray-400 mb-6 max-w-md text-sm">
-                The AI-powered music creation platform where creativity meets technology.
-              </p>
-              <div className="flex space-x-3">
-                <a href="https://instagram.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-pink-400 transition-all">
-                  <IoLogoInstagram size={18} />
-                </a>
-                <a href="https://tiktok.com/@songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <IoLogoTiktok size={18} />
-                </a>
-                <a href="https://x.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <XLogo size={18} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Product</h4>
-              <ul className="space-y-3">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors text-sm">Features</Link></li>
-                <li><Link to="/pricing" className="text-gray-400 hover:text-white transition-colors text-sm">Pricing</Link></li>
-                <li><Link to="/faq" className="text-gray-400 hover:text-white transition-colors text-sm">FAQ</Link></li>
-                <li><Link to="/about" className="text-primary-400 text-sm">About</Link></li>
-                <li><Link to="/team" className="text-gray-400 hover:text-white transition-colors text-sm">Team</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</Link></li>
-                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors text-sm">Support</Link></li>
-                <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Songram. All rights reserved.</p>
-            <p className="text-gray-500 text-sm mt-4 md:mt-0">Made with passion for music creators</p>
-          </div>
-        </div>
-      </footer>
+      </div>
 
       {/* Signup Modal */}
       <AnimatePresence>
@@ -274,7 +132,7 @@ const AboutPage: React.FC = () => {
               ) : (
                 <>
                   <h3 className="text-xl font-bold text-white mb-2">Get Songram Updates</h3>
-                  <p className="text-gray-400 mb-6 text-sm">Songram is live in beta. Enter your email for feature drops and release notes.</p>
+                  <p className="text-gray-400 mb-6 text-sm">Get feature drops and release notes in your inbox.</p>
                   
                   <form action="https://app.us18.list-manage.com/subscribe/post?u=6672acc5c2e3d9aa757c7ab19&id=83ae707f97&f_id=004ea5e6f0"
                     method="post" onSubmit={handleFormSubmit} className="space-y-4">
@@ -297,7 +155,7 @@ const AboutPage: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </Layout>
   );
 };
 

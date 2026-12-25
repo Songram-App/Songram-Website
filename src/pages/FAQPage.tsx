@@ -1,491 +1,405 @@
-import { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import type { IconType } from 'react-icons';
-import {
-  IoClose,
-  IoMenu,
-  IoSearch,
-  IoMusicalNotes,
-  IoSparkles,
-  IoCloudUploadOutline,
-  IoCut,
-  IoConstructOutline,
-  IoRocket,
-  IoShieldCheckmarkOutline,
-  IoPeople,
-  IoKeypadOutline,
-  IoLogoInstagram,
-  IoLogoTiktok,
-} from 'react-icons/io5';
-import XLogo from '../components/XLogo';
+import { IoAdd, IoSearch } from 'react-icons/io5';
 import SEO from '../components/SEO';
+import Layout, { ClosingCta, PageHero } from '../components/Layout';
 
+export const FAQ_CATEGORIES = ['Basics', 'Studio', 'AI', 'Plans & credits', 'Apps', 'Rights & privacy'] as const;
+type FAQCategory = (typeof FAQ_CATEGORIES)[number];
 
-type FAQCategory = 'Basics' | 'Creation' | 'Studio' | 'Rights' | 'Creators';
-
-interface FAQItem {
+export interface FAQItem {
   question: string;
+  /** Plain text, used for search and for search engines. */
   answer: string;
+  /** Shown instead of `answer` when the answer links somewhere. */
+  rich?: React.ReactNode;
   category: FAQCategory;
-  icon: IconType;
-  keywords: string[];
+  keywords?: string[];
 }
 
-const faqItems: FAQItem[] = [
+const linkClass = 'text-primary-300 underline decoration-primary-300/40 underline-offset-4 hover:decoration-primary-300';
+
+export const FAQ_ITEMS: FAQItem[] = [
+  // Basics
   {
     question: 'What is Songram?',
-    answer: 'Songram is an AI music workspace that helps artists build, complete, and publish songs by generating musical parts that fit what they already created.',
+    answer:
+      'Songram is a music studio, a community and an AI co-producer in one place. You make songs in the Studio, finish them with AI that builds around your idea, and publish them to a feed where listeners discover, like, comment on and tip your music.',
     category: 'Basics',
-    icon: IoMusicalNotes,
-    keywords: ['ai music workspace', 'song creation', 'publish songs'],
+    keywords: ['what is', 'about', 'platform'],
   },
   {
     question: 'How is Songram different from Suno or Udio?',
-    answer: 'Suno and Udio are built around generating full songs. Songram focuses on complementary music matching: adding the missing drums, bass, harmony, melody, or texture around your existing idea.',
+    answer:
+      'Suno and Udio are built around generating whole songs from a prompt. Songram is built around your music: it adds the missing drums, bass, harmony, melody or texture around the idea you already have, inside a full studio where you stay in control of every part.',
     category: 'Basics',
-    icon: IoSparkles,
-    keywords: ['suno', 'udio', 'complementary music matching', 'full songs'],
+    keywords: ['suno', 'udio', 'compare', 'difference'],
   },
   {
-    question: 'Can I upload my own music?',
-    answer: 'Yes. Songram is designed around your own tracks, loops, recordings, and ideas.',
-    category: 'Creation',
-    icon: IoCloudUploadOutline,
-    keywords: ['upload', 'tracks', 'loops', 'recordings'],
-  },
-  {
-    question: 'What does "complementary music" mean?',
-    answer: 'It means Songram listens to your current arrangement and creates new parts that musically fit instead of replacing your original idea.',
-    category: 'Creation',
-    icon: IoSparkles,
-    keywords: ['complementary music', 'arrangement', 'new parts'],
-  },
-  {
-    question: 'Can Songram generate a full song from scratch?',
-    answer: 'Songram is strongest when you start with an idea, recording, loop, or arrangement. Its purpose is to help complete music, not erase the artist.',
-    category: 'Creation',
-    icon: IoMusicalNotes,
-    keywords: ['full song', 'from scratch', 'complete music'],
-  },
-  {
-    question: 'Can I separate stems?',
-    answer: 'Yes. Songram supports stem separation so you can split audio into parts like vocals, drums, bass, and other instruments.',
-    category: 'Studio',
-    icon: IoCut,
-    keywords: ['stems', 'stem separation', 'vocals', 'drums', 'bass'],
-  },
-  {
-    question: 'What audio formats are supported?',
-    answer: 'For best results, use WAV, FLAC, or MP3. M4A may need conversion depending on the feature.',
-    category: 'Studio',
-    icon: IoMusicalNotes,
-    keywords: ['audio formats', 'wav', 'flac', 'mp3', 'm4a'],
-  },
-  {
-    question: 'Can I edit my song inside Songram?',
-    answer: 'Yes. Songram includes a browser-based studio for arranging, editing, mixing, and working with generated parts.',
-    category: 'Studio',
-    icon: IoConstructOutline,
-    keywords: ['edit', 'studio', 'arranging', 'mixing'],
-  },
-  {
-    question: 'Can I publish music from Songram?',
-    answer: 'Yes. Songram includes a publish flow for sharing completed tracks.',
-    category: 'Rights',
-    icon: IoRocket,
-    keywords: ['publish', 'sharing', 'completed tracks'],
-  },
-  {
-    question: 'Do I own the music I make?',
-    answer: 'You keep ownership of your songs made on the basic and premium plan.',
-    category: 'Rights',
-    icon: IoShieldCheckmarkOutline,
-    keywords: ['ownership', 'own music', 'basic', 'premium'],
-  },
-  {
-    question: 'Can I use Songram music commercially?',
-    answer: 'Yes, if you are a paid user.',
-    category: 'Rights',
-    icon: IoShieldCheckmarkOutline,
-    keywords: ['commercial', 'paid user', 'license'],
-  },
-  {
-    question: 'Can I upload copyrighted songs?',
-    answer: 'Only upload audio you own or have permission to use.',
-    category: 'Rights',
-    icon: IoShieldCheckmarkOutline,
-    keywords: ['copyright', 'permission', 'owned audio'],
-  },
-  {
-    question: 'Does Songram replace musicians?',
-    answer: "No. Songram is built as a collaborator. It helps finish and expand ideas while keeping the artist's taste at the center.",
-    category: 'Creators',
-    icon: IoPeople,
-    keywords: ['musicians', 'collaborator', 'artist taste'],
+    question: 'Does Songram work with Apple Music?',
+    answer:
+      'Yes. Connect Apple Music, or sign in with it, to share songs, albums and playlists from your library to the feed, with lyrics. Apple Music subscribers hear full tracks in the feed; everyone else hears previews.',
+    category: 'Basics',
+    keywords: ['apple music', 'musickit', 'playlist', 'album', 'share', 'streaming'],
   },
   {
     question: 'Who is Songram for?',
-    answer: 'Songwriters, producers, vocalists, beatmakers, indie artists, and creators with unfinished ideas they want to turn into complete songs.',
-    category: 'Creators',
-    icon: IoPeople,
-    keywords: ['songwriters', 'producers', 'vocalists', 'beatmakers', 'indie artists'],
-  },
-  {
-    question: 'Can beginners use Songram?',
-    answer: 'Yes. Songram is built to make music creation easier without requiring advanced production knowledge.',
-    category: 'Creators',
-    icon: IoPeople,
-    keywords: ['beginners', 'easy', 'production knowledge'],
-  },
-  {
-    question: 'Can advanced producers use Songram?',
-    answer: 'Yes. Producers can use it for arrangement ideas, stem workflows, complementary parts, and faster song development.',
-    category: 'Creators',
-    icon: IoConstructOutline,
-    keywords: ['advanced producers', 'arrangement', 'stem workflows'],
-  },
-  {
-    question: 'Does Songram support collaboration?',
-    answer: 'Songram can support collaborative workflows through shared projects and publishing features as the platform evolves.',
-    category: 'Creators',
-    icon: IoPeople,
-    keywords: ['collaboration', 'shared projects', 'publishing'],
-  },
-  {
-    question: 'Is my uploaded music private?',
-    answer: 'Uploaded projects should remain private unless you choose to publish or share them.',
-    category: 'Rights',
-    icon: IoShieldCheckmarkOutline,
-    keywords: ['private', 'uploaded music', 'publish', 'share'],
-  },
-  {
-    question: 'Can I export my music?',
-    answer: 'Songram should support exporting finished tracks and project audio, depending on the available plan/features.',
-    category: 'Studio',
-    icon: IoRocket,
-    keywords: ['export', 'finished tracks', 'project audio'],
-  },
-  {
-    question: 'Why use Songram instead of a regular DAW?',
-    answer: 'A regular DAW gives you tools. Songram gives you tools plus AI that understands your existing music and helps complete it.',
+    answer:
+      'Songwriters, producers, vocalists, beatmakers, indie artists and anyone with an unfinished idea. Beginners can lean on the AI co-producer; experienced producers get a real multitrack DAW with MIDI, effects, mastering and stem separation.',
     category: 'Basics',
-    icon: IoSparkles,
-    keywords: ['daw', 'ai tools', 'complete music'],
+    keywords: ['beginner', 'producer', 'artist'],
+  },
+  {
+    question: 'Do I need to know music production?',
+    answer:
+      'No. You can describe what you want in plain words and the AI co-producer makes the change in your project. As you learn, every part stays editable by hand.',
+    category: 'Basics',
+    keywords: ['beginner', 'easy', 'learn'],
+  },
+  {
+    question: 'Does Songram replace musicians?',
+    answer:
+      'No. Songram is a collaborator. It helps you finish and expand your ideas while your taste and your performance stay at the center of the song.',
+    category: 'Basics',
+  },
+
+  // Studio
+  {
+    question: 'What can the Studio do?',
+    answer:
+      'The Studio is a full multitrack DAW in your browser: arrange clips, record vocals, play and edit MIDI, program beats, sample sounds, mix with ten effects and master the whole song. The Studio guide walks through every part.',
+    rich: (
+      <>
+        The Studio is a full multitrack DAW in your browser: arrange clips, record vocals, play and edit MIDI, program beats, sample sounds,
+        mix with ten effects and master the whole song. The{' '}
+        <Link to="/studio" className={linkClass}>
+          Studio guide
+        </Link>{' '}
+        walks through every part.
+      </>
+    ),
+    category: 'Studio',
+    keywords: ['daw', 'features', 'guide', 'editor'],
   },
   {
     question: 'Does Songram support MIDI?',
-    answer: 'Yes. Songram supports MIDI editing and playback, includes a built-in digital MIDI keyboard, and lets you connect an external MIDI piano or keyboard to create and arrange musical parts directly in the studio.',
+    answer:
+      'Yes. Play on the on-screen keys with pitch and mod wheels, or connect a USB or Bluetooth MIDI keyboard. Edit notes in the piano roll, pick from a full General MIDI instrument bank, turn recorded audio into MIDI, or turn a MIDI track into an audio track that sounds the same.',
     category: 'Studio',
-    icon: IoKeypadOutline,
-    keywords: ['midi', 'keyboard', 'piano', 'editing', 'playback'],
+    keywords: ['midi', 'keyboard', 'piano roll', 'instrument', 'convert'],
+  },
+  {
+    question: 'Can I record vocals and instruments?',
+    answer:
+      'Yes. Studio Capture records over your song with the backing turned down and places each take where you sang it. You can punch in over a loop, block room noise, and sing through the voice pad to record as a different voice.',
+    category: 'Studio',
+    keywords: ['record', 'vocals', 'microphone', 'punch in'],
+  },
+  {
+    question: 'Is mastering free?',
+    answer: 'Yes, mastering never costs credits. Free masters with the Balanced style. Basic and Premium add every style, the strength control and the master EQ.',
+    category: 'Studio',
+    keywords: ['master', 'mastering', 'free', 'loudness'],
+  },
+  {
+    question: 'Can I separate stems?',
+    answer: 'Yes, on Basic and Premium. Stem separation splits any audio into vocals, drums, bass and other parts, each on its own track, for 500 credits.',
+    category: 'Studio',
+    keywords: ['stems', 'split', 'vocals', 'acapella'],
+  },
+  {
+    question: 'Can I work on a song with other people?',
+    answer:
+      'Yes, on Premium. A Premium member can invite up to 4 people into a project, 5 including themselves, and edit it together live, with each change showing up as it happens. The people invited can join on any plan, Free included. Anyone can also send a project link so someone can listen.',
+    category: 'Studio',
+    keywords: ['collaborate', 'collaboration', 'share', 'together'],
+  },
+  {
+    question: 'Can I export my music?',
+    answer:
+      'Yes. Ask the Conductor to export the song, or download generated parts as WAV files. Published songs also live on your profile, where you can share them.',
+    category: 'Studio',
+    keywords: ['export', 'download', 'wav', 'bounce'],
+  },
+  {
+    question: 'What audio formats can I use?',
+    answer: 'WAV, FLAC and MP3 work best. MIDI files (.mid) import straight onto MIDI tracks.',
+    category: 'Studio',
+    keywords: ['format', 'mp3', 'wav', 'flac', 'upload'],
+  },
+
+  // AI
+  {
+    question: 'What does the AI co-producer do?',
+    answer:
+      'It listens to your arrangement and adds parts that fit its key, tempo and feel. You can also talk or type to the Conductor, for example "make the drums tighter", and it makes the edit in your project. The Conductor is on Basic and Premium.',
+    category: 'AI',
+    keywords: ['ai', 'conductor', 'co-producer', 'assistant', 'voice'],
+  },
+  {
+    question: 'Can Songram make a whole song from scratch?',
+    answer:
+      'It can generate an instrumental from a prompt to get you started. Songram shines when you then make it yours: record over it, rearrange it, and let the co-producer fill in what is missing.',
+    category: 'AI',
+    keywords: ['generate', 'prompt', 'from scratch', 'instrumental'],
+  },
+  {
+    question: 'Can AI write lyrics and make cover art?',
+    answer:
+      'Yes. The Lyrics Assistant helps you write and rework lyrics, and AI cover art creates an album cover for your song. You can also upload your own artwork.',
+    category: 'AI',
+    keywords: ['lyrics', 'cover', 'album art', 'artwork'],
+  },
+
+  // Plans & credits
+  {
+    question: 'How much does Songram cost?',
+    answer:
+      'Free is $0 with 50 credits every day, the full Studio and Balanced mastering. Basic is $10 a month with 4,000 credits, the Conductor by text or voice, stem separation, every mastering style and no ads. Premium is $20 a month with 10,000 credits, 20% off every AI action and live collaboration for up to 5 people. Plan credits do not carry over. See Pricing for everything each plan includes.',
+    rich: (
+      <>
+        Free is $0 with 50 credits every day, the full Studio and Balanced mastering. Basic is $10 a month with 4,000 credits, the Conductor by
+        text or voice, stem separation, every mastering style and no ads. Premium is $20 a month with 10,000 credits, 20% off every AI action
+        and live collaboration for up to 5 people. Plan credits do not carry over. See{' '}
+        <Link to="/pricing" className={linkClass}>
+          Pricing
+        </Link>{' '}
+        for everything each plan includes.
+      </>
+    ),
+    category: 'Plans & credits',
+    keywords: ['price', 'cost', 'plan', 'subscription', 'free'],
+  },
+  {
+    question: 'What are credits?',
+    answer:
+      'Credits pay for AI work. An AI instrumental or a Conductor message costs 5 credits, the Lyrics Assistant 50, AI cover art 300 and stem separation 500. Premium pays 20% less. Free gets 50 credits a day and paid plans get theirs each month; unused plan credits do not carry over. Editing, mixing and mastering in the Studio never cost credits.',
+    category: 'Plans & credits',
+    keywords: ['credits', 'cost', 'usage'],
+  },
+  {
+    question: 'Can I buy more credits?',
+    answer: 'Yes, on any plan. Top-ups work out to 375 credits per dollar, and top-up credits never expire. Credits have no cash value.',
+    category: 'Plans & credits',
+    keywords: ['top up', 'buy credits', 'more credits'],
+  },
+  {
+    question: 'Can I tip artists, or get tips for my songs?',
+    answer:
+      'Yes. Listeners can tip a song they love. To receive tips on your own songs, set up payouts through Stripe from the publish screen; tips then go to your account.',
+    category: 'Plans & credits',
+    keywords: ['tip', 'tips', 'payout', 'earn', 'stripe', 'money'],
+  },
+
+  // Apps
+  {
+    question: 'Where can I use Songram?',
+    answer:
+      'In any modern browser at songram.app. Apps for macOS, Windows, iPhone, iPad and Android are coming soon, and your projects will follow you across devices.',
+    category: 'Apps',
+    keywords: ['browser', 'desktop', 'mac', 'windows', 'devices'],
+  },
+  {
+    question: 'Is there a mobile app?',
+    answer:
+      'The iPhone, iPad and Android apps are on their way to the App Store and Google Play. They bring the feed, your songs and a pocket studio with them.',
+    category: 'Apps',
+    keywords: ['mobile', 'ios', 'iphone', 'android', 'app store', 'play store'],
+  },
+  {
+    question: 'Is there a desktop app?',
+    answer: 'Desktop apps for macOS and Windows are coming soon. Until then, the full Studio runs in your browser.',
+    category: 'Apps',
+    keywords: ['desktop', 'download', 'mac', 'windows', 'offline'],
+  },
+
+  // Rights & privacy
+  {
+    question: 'Do I own the music I make?',
+    answer: 'You keep ownership of the songs you make on the Basic and Premium plans, and you can use them commercially.',
+    category: 'Rights & privacy',
+    keywords: ['own', 'ownership', 'copyright', 'commercial', 'license'],
+  },
+  {
+    question: 'Can I upload songs I did not make?',
+    answer: 'Only upload audio you own or have permission to use.',
+    category: 'Rights & privacy',
+    keywords: ['copyright', 'upload', 'sample'],
+  },
+  {
+    question: 'Is my music private?',
+    answer: 'Yes. Projects stay private until you publish a song or share a project link.',
+    category: 'Rights & privacy',
+    keywords: ['private', 'privacy', 'public'],
+  },
+  {
+    question: 'How do I report content or delete my account?',
+    answer:
+      'You can report or block any song or person from the app, and we act on reports within 24 hours. To delete your account, follow the steps on the Support page.',
+    rich: (
+      <>
+        You can report or block any song or person from the app, and we act on reports within 24 hours. To delete your account, follow the
+        steps on the{' '}
+        <Link to="/support" className={linkClass}>
+          Support page
+        </Link>
+        .
+      </>
+    ),
+    category: 'Rights & privacy',
+    keywords: ['report', 'block', 'delete account', 'abuse'],
   },
 ];
 
-const faqCategories: Array<{ name: FAQCategory | 'All'; description: string; icon: IconType }> = [
-  { name: 'All', description: 'Browse every Songram answer in one place.', icon: IoSearch },
-  { name: 'Basics', description: 'Learn what Songram is and how it compares.', icon: IoMusicalNotes },
-  { name: 'Creation', description: 'Understand uploads and complementary music.', icon: IoSparkles },
-  { name: 'Studio', description: 'Explore stems, editing, exports, and MIDI.', icon: IoConstructOutline },
-  { name: 'Rights', description: 'Review ownership, privacy, and commercial use.', icon: IoShieldCheckmarkOutline },
-  { name: 'Creators', description: 'See who Songram is built for.', icon: IoPeople },
-];
+/** The questions that match a search, or a category when there is no search. */
+export function filterFaq(items: FAQItem[], search: string, category: FAQCategory | 'All'): FAQItem[] {
+  const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return items.filter((item) => {
+    if (words.length === 0) return category === 'All' || item.category === category;
+    const text = [item.question, item.answer, item.category, ...(item.keywords ?? [])].join(' ').toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
 
-const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/about', label: 'About' },
-  { path: '/team', label: 'Team' },
-  { path: '/pricing', label: 'Pricing' },
-];
-
-const FAQPage = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<FAQCategory | 'All'>('All');
-  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
-  const hasActiveSearch = searchTerm.trim().length > 0;
-
-  const filteredItems = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLowerCase();
-    const words = normalizedSearch.split(/\s+/).filter(Boolean);
-
-    return faqItems.filter((item) => {
-      const matchesCategory = hasActiveSearch || selectedCategory === 'All' || item.category === selectedCategory;
-
-      if (!normalizedSearch) {
-        return matchesCategory;
-      }
-
-      const searchableContent = [
-        item.question,
-        item.answer,
-        item.category,
-        ...item.keywords,
-      ].join(' ').toLowerCase();
-
-      return matchesCategory && words.every((word) => searchableContent.includes(word));
-    });
-  }, [hasActiveSearch, searchTerm, selectedCategory]);
+const FAQPage: React.FC = () => {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<FAQCategory | 'All'>('All');
+  const [open, setOpen] = useState<string | null>(FAQ_ITEMS[0].question);
+  const items = useMemo(() => filterFaq(FAQ_ITEMS, search, category), [search, category]);
+  const searching = search.trim().length > 0;
 
   return (
-    <div className="min-h-screen text-white">
+    <Layout>
       <SEO
-        title="FAQ - How Songram AI Music Creator Works"
-        description="How to create songs with AI, export your music, use the studio, and more. Get answers to common questions about Songram."
-        keywords="how to make songs with AI, songram help, AI music tutorial, create music online FAQ"
+        title="FAQ: how Songram works"
+        description="Answers about the Songram Studio, the AI co-producer, plans and credits, the desktop and mobile apps, ownership and privacy."
+        keywords="songram faq, ai music studio, online daw questions, songram pricing, songram credits"
         url="https://www.songram.app/faq"
       />
-      {/* FAQ Schema for rich results */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqItems.map((item) => ({
-              "@type": "Question",
-              "name": item.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": item.answer,
-              },
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQ_ITEMS.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
             })),
           }),
         }}
       />
-      <nav className="fixed top-0 left-0 right-0 z-50 navbar-blur transition-all duration-300">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <motion.div className="flex items-center space-x-2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-              <Link to="/" className="flex items-center space-x-2">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-xl font-bold text-gradient glow-text font-satoshi">Songram</span>
-              </Link>
-            </motion.div>
 
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`text-sm transition-colors ${link.path === '/faq' ? 'text-primary-400' : 'text-gray-300 hover:text-white'}`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link to={'https://songram.app/login'} className="btn-primary">Get Started</Link>
-            </div>
+      <PageHero
+        eyebrow="FAQ"
+        title={
+          <>
+            Questions, <em>answered.</em>
+          </>
+        }
+        intro="Everything about making music on Songram: the Studio, the AI, plans and credits, the apps, and your rights."
+      >
+        <label htmlFor="faq-search" className="sr-only">
+          Search questions
+        </label>
+        <div className="flex max-w-xl items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-5 py-3.5 transition-colors focus-within:border-primary-400/60">
+          <IoSearch className="shrink-0 text-white/40" aria-hidden />
+          <input
+            id="faq-search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search, for example “MIDI” or “credits”"
+            className="w-full bg-transparent text-sm text-white placeholder-white/35 outline-none"
+          />
+        </div>
+      </PageHero>
 
-            <div className="md:hidden">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-8 sm:px-8 lg:grid-cols-[220px_1fr]">
+        <div role="tablist" aria-label="Question topics" className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-28 lg:flex-col lg:self-start lg:overflow-visible">
+          {(['All', ...FAQ_CATEGORIES] as const).map((name) => {
+            const selected = !searching && category === name;
+            return (
               <button
+                key={name}
                 type="button"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 transition-colors"
-                aria-label="Toggle menu"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => {
+                  setSearch('');
+                  setCategory(name);
+                }}
+                className={`shrink-0 rounded-full px-4 py-2 text-left text-sm transition-colors lg:rounded-xl ${
+                  selected ? 'bg-white/[0.08] text-white' : 'text-white/55 hover:text-white'
+                }`}
               >
-                {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
+                {name}
               </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              className="md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-            >
-              <div className="px-4 py-6 space-y-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 ${link.path === '/faq' ? 'text-primary-400' : 'text-gray-300 hover:text-white'}`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Link to={'https://songram.app/login'} className="w-full btn-primary mt-4 block text-center">
-                  Get Started
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      <main className="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
-        <section className="max-w-3xl mx-auto">
-          <motion.div
-            className="mb-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <p className="text-primary-400 text-sm font-medium mb-3 tracking-wide uppercase">Support</p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Frequently asked questions
-            </h1>
-            <p className="text-gray-500 max-w-xl mx-auto mb-8">
-              Everything you need to know about Songram.
+        <div>
+          {searching && (
+            <p className="mb-4 text-sm text-white/45" role="status">
+              {items.length === 1 ? '1 answer' : `${items.length} answers`} for “{search.trim()}”
             </p>
-
-            {/* Search bar */}
-            <div className="max-w-xl mx-auto">
-              <label htmlFor="faq-search" className="sr-only">Search FAQ</label>
-              <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-4 py-3 focus-within:border-white/25 transition-colors duration-200">
-                <IoSearch className="text-gray-500 flex-shrink-0" size={16} aria-hidden="true" />
-                <input
-                  id="faq-search"
-                  type="search"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search questions..."
-                  className="w-full bg-transparent text-sm text-white placeholder-gray-600 outline-none"
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Category pills */}
-          <div className="flex flex-wrap gap-2 justify-center mb-10">
-            {faqCategories.map((category) => {
-              const isSelected = selectedCategory === category.name;
+          )}
+          <ul className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            {items.map((item) => {
+              const expanded = open === item.question;
+              const id = `faq-${FAQ_ITEMS.indexOf(item)}`;
               return (
-                <button
-                  key={category.name}
-                  type="button"
-                  onClick={() => setSelectedCategory(category.name)}
-                  className={`px-4 py-1.5 rounded-full text-sm transition-all duration-200 ${
-                    isSelected
-                      ? 'bg-white text-black font-medium'
-                      : 'text-gray-400 hover:text-white border border-white/10 hover:border-white/20'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Accordion */}
-          <motion.div
-            className="divide-y divide-white/[0.08]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-          >
-            {filteredItems.length > 0 ? (
-              filteredItems.map((item) => {
-                const isOpen = openQuestion === item.question;
-                return (
-                  <div key={item.question}>
+                <li key={item.question}>
+                  <h2>
                     <button
                       type="button"
-                      onClick={() => setOpenQuestion(isOpen ? null : item.question)}
-                      className="flex w-full items-center justify-between py-5 text-left group"
-                      aria-expanded={isOpen}
+                      aria-expanded={expanded}
+                      aria-controls={id}
+                      onClick={() => setOpen(expanded ? null : item.question)}
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left"
                     >
-                      <span className={`text-base transition-colors duration-200 ${isOpen ? 'text-white' : 'text-gray-300 group-hover:text-white'}`}>
-                        {item.question}
-                      </span>
-                      <span
-                        className={`ml-6 flex-shrink-0 text-gray-500 group-hover:text-white transition-all duration-300 ${isOpen ? 'rotate-90 text-white' : ''}`}
-                        aria-hidden="true"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M4 2L9 7L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </span>
+                      <span className="text-[17px] font-medium text-white">{item.question}</span>
+                      <IoAdd
+                        aria-hidden
+                        className={`shrink-0 text-xl text-white/50 transition-transform duration-200 ${expanded ? 'rotate-45 text-primary-300' : ''}`}
+                      />
                     </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          key="answer"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25, ease: 'easeInOut' }}
-                          style={{ overflow: 'hidden' }}
-                        >
-                          <p className="pb-5 text-gray-400 text-sm leading-relaxed">
-                            {item.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="py-16 text-center">
-                <p className="text-gray-500 text-sm">No answers found for this category.</p>
-              </div>
-            )}
-          </motion.div>
-        </section>
-      </main>
-
-      <footer className="border-t border-white/10 bg-black/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-lg font-bold text-gradient font-satoshi">Songram</span>
-              </div>
-              <p className="text-gray-400 mb-6 max-w-md text-sm">
-                The AI-powered music creation platform where creativity meets technology.
-              </p>
-              <div className="flex space-x-3">
-                <a href="https://instagram.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-pink-400 transition-all">
-                  <IoLogoInstagram size={18} />
-                </a>
-                <a href="https://tiktok.com/@songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <IoLogoTiktok size={18} />
-                </a>
-                <a href="https://x.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <XLogo size={18} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Product</h4>
-              <ul className="space-y-3">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors text-sm">Features</Link></li>
-                <li><Link to="/pricing" className="text-gray-400 hover:text-white transition-colors text-sm">Pricing</Link></li>
-                <li><Link to="/faq" className="text-primary-400 text-sm">FAQ</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
-                <li><Link to="/team" className="text-gray-400 hover:text-white transition-colors text-sm">Team</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</Link></li>
-                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors text-sm">Support</Link></li>
-                <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Songram. All rights reserved.</p>
-            <p className="text-gray-500 text-sm mt-4 md:mt-0">Made with passion for music creators</p>
-          </div>
+                  </h2>
+                  <AnimatePresence initial={false}>
+                    {expanded && (
+                      <motion.div
+                        id={id}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="max-w-2xl pb-6 leading-relaxed text-white/60">{item.rich ?? item.answer}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
+          {items.length === 0 && (
+            <p className="py-10 text-white/50">
+              No answers match that yet. Write to us at{' '}
+              <a href="mailto:team@songram.app" className={linkClass}>
+                team@songram.app
+              </a>{' '}
+              and we will help.
+            </p>
+          )}
         </div>
-      </footer>
-    </div>
+      </div>
+
+      <ClosingCta title="Still curious? Try it." text="The Studio runs in your browser, with free credits every day." />
+    </Layout>
   );
 };
 

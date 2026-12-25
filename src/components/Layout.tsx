@@ -1,394 +1,286 @@
-import React, { useState, useEffect, ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
-import { 
-  IoClose, 
-  IoMenu,
-  IoLogoInstagram,
-  IoLogoTiktok
-} from 'react-icons/io5';
-import validator from 'validator';
+import React, { ReactNode, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { IoArrowForward, IoClose, IoLogoInstagram, IoLogoTiktok, IoMenu } from 'react-icons/io5';
 import XLogo from './XLogo';
+import NewsletterForm from './NewsletterForm';
+
+export const APP_URL = 'https://songram.app';
+
+const NAV_LINKS = [
+  { path: '/studio', label: 'Studio' },
+  { path: '/pricing', label: 'Pricing' },
+  { path: '/about', label: 'About' },
+  { path: '/faq', label: 'FAQ' },
+];
+
+const FOOTER_COLUMNS: { title: string; links: { label: string; to: string; external?: boolean }[] }[] = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Studio guide', to: '/studio' },
+      { label: 'Pricing', to: '/pricing' },
+      { label: 'Apps', to: '/#download' },
+      { label: 'Open Songram', to: APP_URL, external: true },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', to: '/about' },
+      { label: 'Team', to: '/team' },
+      { label: 'FAQ', to: '/faq' },
+      { label: 'Support', to: '/support' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Terms of Service', to: '/terms' },
+      { label: 'Contact', to: 'mailto:team@songram.app', external: true },
+    ],
+  },
+];
+
+const SOCIALS = [
+  { label: 'Songram on Instagram', href: 'https://instagram.com/songramapp', icon: <IoLogoInstagram size={18} /> },
+  { label: 'Songram on TikTok', href: 'https://tiktok.com/@songramapp', icon: <IoLogoTiktok size={18} /> },
+  { label: 'Songram on X', href: 'https://x.com/songramapp', icon: <XLogo size={16} /> },
+];
+
+export const Wordmark: React.FC<{ size?: 'sm' | 'md' }> = ({ size = 'md' }) => (
+  <span className="flex items-center gap-2.5">
+    <img src="/icon.png" alt="" className={size === 'md' ? 'h-8 w-8 rounded-[10px]' : 'h-7 w-7 rounded-lg'} />
+    <span className={`font-display font-semibold tracking-tight text-white ${size === 'md' ? 'text-xl' : 'text-lg'}`}>Songram</span>
+  </span>
+);
 
 interface LayoutProps {
   children: ReactNode;
 }
 
+/** Every page's frame: the floating nav, the page, and the footer. */
 const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [showSignupModal, setShowSignupModal] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showThankYou, setShowThankYou] = useState(false);
-  const [emailError, setEmailError] = useState<string | null>(null);
-  const [showBetaBanner, setShowBetaBanner] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const email = formData.get('EMAIL') as string;
-
-    if (!validator.isEmail(email)) {
-      setEmailError('Please enter a valid email address.');
-      return;
-    }
-
-    setEmailError(null);
-    setIsSubmitting(true);
-
-    try {
-      await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        mode: 'no-cors'
-      });
-
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setShowThankYou(true);
-      }, 1000);
-    } catch (error) {
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setShowThankYou(true);
-      }, 1000);
-    }
-  };
-
-  const isActive = (path: string) => location.pathname === path;
-
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/team', label: 'Team' },
-    { path: '/pricing', label: 'Pricing' },
-  ];
+  useEffect(() => setMenuOpen(false), [location.pathname]);
 
   return (
-    <div className="min-h-screen text-white">
-      {/* Beta Testing Banner */}
-      <AnimatePresence>
-        {showBetaBanner && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="fixed top-0 left-0 right-0 z-[60] bg-gray-900/95 backdrop-blur-sm border-b border-white/5 text-white"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-              <div className="flex items-center justify-center">
-                <span className="text-sm font-normal text-gray-300 text-center">
-                  Beta Testing
-                </span>
-                <button
-                  onClick={() => setShowBetaBanner(false)}
-                  className="absolute right-4 p-1 hover:bg-white/10 rounded-lg transition-colors"
-                  aria-label="Close banner"
-                >
-                  <IoClose size={18} />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="relative min-h-screen text-white">
+      <div aria-hidden className="site-backdrop" />
+      <div aria-hidden className="site-grain" />
 
-      {/* Navigation */}
-      <nav className={`fixed ${showBetaBanner ? 'top-[44px]' : 'top-0'} left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'navbar-blur shadow-lg' 
-          : 'bg-transparent'
-      }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <motion.div 
-              className="flex items-center space-x-2"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Link to="/" className="flex items-center space-x-2">
-                <img 
-                  src="/icon.png" 
-                  alt="Songram Logo" 
-                  className="w-8 h-8 rounded-lg"
-                />
-                <span className="text-2xl font-bold text-gradient glow-text font-satoshi">Songram</span>
-              </Link>
-              <span className="px-2 py-0.5 text-xs font-semibold bg-primary-500/20 text-primary-400 border border-primary-500/30 rounded-full animate-pulse">
-                BETA
-              </span>
-            </motion.div>
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+        <nav
+          aria-label="Main"
+          className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-3 pl-4 transition-all duration-300 sm:pl-5 ${
+            scrolled || menuOpen ? 'border-white/10 bg-[#0d0c14]/80 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl' : 'border-transparent bg-transparent'
+          }`}
+        >
+          <Link to="/" aria-label="Songram home">
+            <Wordmark />
+          </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <Link 
-                  key={link.path}
-                  to={link.path} 
-                  className={`transition-colors duration-200 ${
-                    isActive(link.path) 
-                      ? 'text-primary-400 font-medium' 
-                      : 'text-gray-300 hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                to="https://songram.app/login"
-                className="btn-primary"
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `rounded-full px-4 py-2 text-[13px] font-medium tracking-wide transition-colors ${
+                    isActive ? 'bg-white/[0.07] text-white' : 'text-white/60 hover:text-white'
+                  }`
+                }
               >
-                Get Started
-              </Link>
-            </div>
-
-            {/* Mobile menu button */}
-            <div className="md:hidden flex items-center">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 transition-colors duration-200"
-                aria-label="Toggle menu"
-              >
-                {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
-              </button>
-            </div>
+                {link.label}
+              </NavLink>
+            ))}
           </div>
-        </div>
 
-        {/* Mobile menu */}
+          <div className="hidden items-center gap-2 md:flex">
+            <a href={`${APP_URL}/login`} className="px-3 py-2 text-[13px] font-medium text-white/70 transition-colors hover:text-white">
+              Log in
+            </a>
+            <a href={APP_URL} className="btn-primary !py-2 !text-[13px]">
+              Open Songram
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="rounded-full p-2.5 text-white/80 transition-colors hover:bg-white/10 md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <IoClose size={22} /> : <IoMenu size={22} />}
+          </button>
+        </nav>
+
         <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div 
-              className="md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
+          {menuOpen && (
+            <motion.div
+              className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-[#0d0c14]/95 backdrop-blur-xl md:hidden"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
             >
-              <div className="px-4 py-6 space-y-4">
-                {navLinks.map((link) => (
-                  <Link 
+              <div className="flex flex-col p-3">
+                {NAV_LINKS.map((link) => (
+                  <NavLink
                     key={link.path}
-                    to={link.path} 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 transition-colors duration-200 ${
-                      isActive(link.path) 
-                        ? 'text-primary-400 font-medium' 
-                        : 'text-gray-300 hover:text-white'
-                    }`}
+                    to={link.path}
+                    className={({ isActive }) =>
+                      `rounded-2xl px-4 py-3 text-base font-medium ${isActive ? 'bg-white/[0.07] text-white' : 'text-white/70'}`
+                    }
                   >
                     {link.label}
-                  </Link>
+                  </NavLink>
                 ))}
-                <Link 
-                  to="/privacy" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block py-2 text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  Privacy
-                </Link>
-                <Link 
-                  to="/terms" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block py-2 text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  Terms
-                </Link>
-                <Link
-                  to="https://songram.app/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full btn-primary mt-4"
-                >
-                  Get Started
-                </Link>
+                <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+                  <a href={`${APP_URL}/login`} className="btn-secondary">
+                    Log in
+                  </a>
+                  <a href={APP_URL} className="btn-primary">
+                    Open Songram
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
+      </header>
 
-      {/* Main Content */}
-      <main className={`transition-all duration-300 ${showBetaBanner ? 'pt-[108px]' : 'pt-16'}`}>
-        {children}
-      </main>
+      <main className="relative">{children}</main>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Brand */}
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <img 
-                  src="/icon.png" 
-                  alt="Songram Logo" 
-                  className="w-8 h-8 rounded-lg"
-                />
-                <span className="text-xl font-bold text-gradient font-satoshi">Songram</span>
-              </div>
-              <p className="text-gray-400 mb-6 max-w-md">
-                The AI-powered music creation platform where creativity meets technology. 
-                Create, collaborate, and share your music with the world.
+      <footer className="relative mt-24 border-t border-white/[0.07]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="max-w-sm">
+              <Wordmark />
+              <p className="mt-5 text-sm leading-relaxed text-white/55">
+                A music studio, community and AI co-producer in one place. Make songs, finish them with people and tools that understand
+                your sound, and share them with listeners.
               </p>
-              <div className="flex space-x-4">
-                <a 
-                  href="https://instagram.com/songramapp" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-pink-400 hover:bg-white/10 transition-all duration-200"
-                >
-                  <IoLogoInstagram size={20} />
-                </a>
-                <a 
-                  href="https://tiktok.com/@songramapp" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-200"
-                >
-                  <IoLogoTiktok size={20} />
-                </a>
-                <a 
-                  href="https://x.com/songramapp" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-200"
-                >
-                  <XLogo size={20} />
-                </a>
+              <div className="mt-6">
+                <p className="eyebrow mb-3">Release notes, in your inbox</p>
+                <NewsletterForm compact />
               </div>
             </div>
 
-            {/* Product Links */}
-            <div>
-              <h4 className="text-white font-semibold mb-4">Product</h4>
-              <ul className="space-y-3">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Features</Link></li>
-                <li><Link to="/pricing" className="text-gray-400 hover:text-white transition-colors">Pricing</Link></li>
-                <li><Link to="/faq" className="text-gray-400 hover:text-white transition-colors">FAQ</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About</Link></li>
-                <li><Link to="/team" className="text-gray-400 hover:text-white transition-colors">Team</Link></li>
-                <li><Link to="/faq" className="text-gray-400 hover:text-white transition-colors">FAQ</Link></li>
-              </ul>
-            </div>
-
-            {/* Legal Links */}
-            <div>
-              <h4 className="text-white font-semibold mb-4">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors">Support</Link></li>
-                <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
-              </ul>
-            </div>
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h2 className="eyebrow mb-4">{column.title}</h2>
+                <ul className="space-y-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      {link.external || link.to.includes('#') ? (
+                        <a href={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link to={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm">
-              © {new Date().getFullYear()} Songram. All rights reserved.
-            </p>
-            <p className="text-gray-500 text-sm mt-4 md:mt-0">
-              Made with passion for music creators everywhere
-            </p>
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-white/[0.07] pt-8 sm:flex-row sm:items-center">
+            <p className="text-xs text-white/40">© {new Date().getFullYear()} Songram. Made for the people who make music.</p>
+            <div className="flex items-center gap-2">
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.href}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
-
-      {/* Signup Modal */}
-      <AnimatePresence>
-        {showSignupModal && (
-          <motion.div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => { setShowSignupModal(false); setShowThankYou(false); setEmailError(null); }}
-          >
-            <motion.div 
-              className="glass-card p-8 w-full max-w-md relative"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => { setShowSignupModal(false); setShowThankYou(false); setEmailError(null); }}
-                className="absolute top-4 right-4 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-              >
-                <IoClose size={24} />
-              </button>
-
-              {showThankYou ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-primary-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">You are all set.</h3>
-                  <p className="text-gray-400">Songram is live. We will keep you posted on major updates.</p>
-                </div>
-              ) : (
-                <>
-                  <h3 className="text-2xl font-bold text-white mb-2">Get Songram Updates</h3>
-                  <p className="text-gray-400 mb-6">Songram is live in beta. Enter your email for feature drops and release notes.</p>
-                  
-                  <form 
-                    action="https://songram.us14.list-manage.com/subscribe/post?u=d51c3c1c7b33f1ed46b5e853e&amp;id=d392f30a24&amp;f_id=0006a3e5f0"
-                    method="post"
-                    onSubmit={handleFormSubmit}
-                    className="space-y-4"
-                  >
-                    <div>
-                      <input
-                        type="email"
-                        name="EMAIL"
-                        placeholder="Enter your email"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition-colors"
-                        required
-                      />
-                      {emailError && (
-                        <p className="text-red-400 text-sm mt-2">{emailError}</p>
-                      )}
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <div className="flex items-center justify-center">
-                          <svg className="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                          </svg>
-                          Submitting...
-                        </div>
-                      ) : (
-                        'Get Updates'
-                      )}
-                    </button>
-                  </form>
-                </>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
+
+/** The heading block every inner page opens with. */
+export const PageHero: React.FC<{
+  eyebrow: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  children?: ReactNode;
+  align?: 'left' | 'center';
+  /** Match the width of the page's content, so the left edges line up. */
+  width?: 'max-w-4xl' | 'max-w-5xl' | 'max-w-6xl';
+}> = ({ eyebrow, title, intro, children, align = 'left', width = 'max-w-6xl' }) => (
+  <section className="relative px-4 pb-12 pt-36 sm:px-6 sm:pt-44 lg:px-8">
+    <div className={`mx-auto ${width} ${align === 'center' ? 'text-center' : ''}`}>
+      <motion.p className="eyebrow mb-5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+        {eyebrow}
+      </motion.p>
+      <motion.h1
+        className={`display-title max-w-5xl ${align === 'center' ? 'mx-auto' : ''}`}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.05 }}
+      >
+        {title}
+      </motion.h1>
+      {intro && (
+        <motion.p
+          className={`mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg ${align === 'center' ? 'mx-auto' : ''}`}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          {intro}
+        </motion.p>
+      )}
+      {children && <div className="mt-8">{children}</div>}
+    </div>
+  </section>
+);
+
+/** A closing call to action, shared by the inner pages. */
+export const ClosingCta: React.FC<{ title?: string; text?: string }> = ({
+  title = 'Your next song starts here.',
+  text = 'Open Songram in your browser, or download it for your desktop and phone.',
+}) => (
+  <section className="px-5 sm:px-8">
+    <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(136,99,237,0.28),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgba(250,113,205,0.16),transparent_60%)] px-6 py-14 sm:px-14 sm:py-20">
+      <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
+      <p className="mt-4 max-w-xl text-white/65">{text}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href={APP_URL} className="btn-primary !px-6 !py-3">
+          Open Songram <IoArrowForward className="ml-2" />
+        </a>
+        <Link to="/studio" className="btn-secondary !px-6 !py-3">
+          Read the Studio guide
+        </Link>
+      </div>
+    </div>
+  </section>
+);
 
 export default Layout;

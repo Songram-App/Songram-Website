@@ -1,41 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  IoClose, 
-  IoMenu,
-  IoLogoInstagram,
-  IoLogoTiktok,
-  IoInfinite,
-  IoMusicalNotes,
-  IoPeople,
-  IoSparkles,
-  IoCheckmark,
-  IoImage,
-  IoText,
-  IoCut,
-  IoFlash,
-  IoRocket
-} from 'react-icons/io5';
+import { IoClose, IoMusicalNotes, IoPeople, IoSparkles, IoCheckmark, IoText, IoCut, IoFlash, IoRocket } from 'react-icons/io5';
 import validator from 'validator';
-import XLogo from '../components/XLogo';
 import SEO from '../components/SEO';
-
+import Layout, { PageHero } from '../components/Layout';
 
 const PricingPage: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<'free' | 'basic' | 'premium'>('premium');
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // On phones the comparison shows one plan at a time.
+  const [comparedPlan, setComparedPlan] = useState<'free' | 'basic' | 'premium'>('premium');
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,30 +42,30 @@ const PricingPage: React.FC = () => {
       name: 'Free',
       price: '$0',
       period: 'forever',
-      credits: '800 credits/day',
-      description: 'Start creating with daily credits. Perfect for exploring the platform and light usage.',
+      credits: '50 credits a day',
+      description: 'The full Studio, mastering with the Balanced style, and daily credits to try the AI.',
       features: [
-        { text: '800 credits per day', icon: <IoFlash size={16} /> },
-        { text: 'No rollover (resets daily)', icon: <IoCheckmark size={16} /> },
-        { text: 'Access all AI features', icon: <IoSparkles size={16} /> },
-        { text: 'Community support', icon: <IoPeople size={16} /> },
+        { text: '50 credits every day', icon: <IoFlash size={16} /> },
+        { text: 'The full Studio, MIDI, Beat Maker and Sampler', icon: <IoMusicalNotes size={16} /> },
+        { text: 'AI instrumentals and the Lyrics Assistant', icon: <IoSparkles size={16} /> },
+        { text: 'Mastering with the Balanced style', icon: <IoCheckmark size={16} /> },
+        { text: 'Share to the feed, with ads', icon: <IoPeople size={16} /> },
       ],
-      buttonText: 'Sign Up',
+      buttonText: 'Start free',
       popular: false,
     },
     {
       name: 'Basic',
       price: '$10',
       period: 'per month',
-      credits: '5,000 credits',
-      description: 'Includes Lyric Assistant, voice conversations, album cover generation, full instrumental track generation, real-time music streaming, stem separation, mixing, and mastering tools.',
+      credits: '4,000 credits a month',
+      description: 'Everything in Free, plus the Conductor, stem separation, every mastering style and no ads.',
       features: [
-        { text: '5,000 credits per month', icon: <IoFlash size={16} /> },
-        { text: 'Lyric Assistant & voice chat', icon: <IoText size={16} /> },
-        { text: 'Album cover generation', icon: <IoImage size={16} /> },
-        { text: 'Full instrumental tracks', icon: <IoMusicalNotes size={16} /> },
-        { text: 'Stem separation', icon: <IoCut size={16} /> },
-        { text: 'AI mixing & mastering', icon: <IoSparkles size={16} /> },
+        { text: '4,000 credits every month', icon: <IoFlash size={16} /> },
+        { text: 'The Conductor, by text or voice', icon: <IoText size={16} /> },
+        { text: 'AI stem separation', icon: <IoCut size={16} /> },
+        { text: 'Every mastering style, strength and EQ', icon: <IoMusicalNotes size={16} /> },
+        { text: 'No ads', icon: <IoCheckmark size={16} /> },
       ],
       buttonText: 'Subscribe to Basic',
       popular: false,
@@ -96,15 +74,13 @@ const PricingPage: React.FC = () => {
       name: 'Premium',
       price: '$20',
       period: 'per month',
-      credits: '10,000 credits',
-      description: 'Everything in Basic, plus higher generation limits, faster processing, priority access to new features, and advanced collaboration tools.',
+      credits: '10,000 credits a month',
+      description: 'Everything in Basic, with 10,000 credits, 20% off every AI action, and live collaboration.',
       features: [
-        { text: '10,000 credits per month', icon: <IoRocket size={16} /> },
+        { text: '10,000 credits every month', icon: <IoRocket size={16} /> },
         { text: 'Everything in Basic', icon: <IoCheckmark size={16} /> },
-        { text: 'Higher generation limits', icon: <IoInfinite size={16} /> },
-        { text: 'Faster processing', icon: <IoFlash size={16} /> },
-        { text: 'Priority feature access', icon: <IoSparkles size={16} /> },
-        { text: 'Advanced collaboration', icon: <IoPeople size={16} /> },
+        { text: '20% off every AI action', icon: <IoSparkles size={16} /> },
+        { text: 'Make songs live with up to 4 others', icon: <IoPeople size={16} /> },
       ],
       buttonText: 'Subscribe to Premium',
       popular: true,
@@ -113,32 +89,38 @@ const PricingPage: React.FC = () => {
 
   const comparisonFeatures = [
     {
-      category: 'Create Music',
+      category: 'Credits',
       features: [
-        { name: 'Monthly credits', free: '800/day', basic: '5,000', premium: '10,000' },
-        { name: 'Daily credit limit', free: '800', basic: 'No limit', premium: 'No limit' },
-        { name: 'AI instrumental tracks', free: true, basic: true, premium: true },
-        { name: 'Lyrics Assistant', free: true, basic: true, premium: true },
-        { name: 'Voice conversations', free: false, basic: true, premium: true },
-        { name: 'Faster processing', free: false, basic: false, premium: true },
+        { name: 'Credits', free: '50 a day', basic: '4,000 a month', premium: '10,000 a month' },
+        { name: 'Price of AI actions', free: 'List', basic: 'List', premium: '20% off' },
+        { name: 'Unused plan credits', free: 'Reset daily', basic: 'Reset monthly', premium: 'Reset monthly' },
+        { name: 'Top-ups that never expire', free: true, basic: true, premium: true },
       ]
     },
     {
-      category: 'Transform & Edit',
+      category: 'Studio',
       features: [
-        { name: 'AI stem separation', free: true, basic: true, premium: true },
-        { name: 'AI mixing & mastering', free: true, basic: true, premium: true },
-        { name: 'Generation quality presets', free: ',', basic: 'Standard', premium: 'High / Best' },
-        { name: 'Real-time streaming', free: false, basic: true, premium: true },
-        { name: 'Advanced editing tools', free: false, basic: true, premium: true },
+        { name: 'Multitrack Studio, MIDI, Beat Maker, Sampler', free: true, basic: true, premium: true },
+        { name: 'Mixing and effects', free: true, basic: true, premium: true },
+        { name: 'Mastering', free: 'Balanced style', basic: 'Every style', premium: 'Every style' },
+        { name: 'Join a project you are invited to', free: true, basic: true, premium: true },
+        { name: 'Host live collaboration', free: false, basic: false, premium: 'Up to 5 people' },
       ]
     },
     {
-      category: 'Artwork & Sharing',
+      category: 'AI',
       features: [
-        { name: 'AI cover art generation', free: true, basic: true, premium: true },
-        { name: 'Upload custom cover art', free: false, basic: true, premium: true },
-        { name: 'Priority feature access', free: false, basic: false, premium: true },
+        { name: 'AI instrumentals and Lyrics Assistant', free: true, basic: true, premium: true },
+        { name: 'AI cover art', free: true, basic: true, premium: true },
+        { name: 'The Conductor, by text or voice', free: false, basic: true, premium: true },
+        { name: 'AI stem separation', free: false, basic: true, premium: true },
+      ]
+    },
+    {
+      category: 'Sharing',
+      features: [
+        { name: 'Publish to the feed', free: true, basic: true, premium: true },
+        { name: 'Ad-free', free: false, basic: true, premium: true },
       ]
     },
   ];
@@ -146,88 +128,22 @@ const PricingPage: React.FC = () => {
   const creditCosts = [
     { action: 'AI cover art', cost: '300 credits' },
     { action: 'Lyrics Assistant', cost: '50 credits' },
-    { action: 'AI music track (instrumental)', cost: '5 credits' },
+    { action: 'AI instrumental', cost: '5 credits' },
+    { action: 'Conductor message', cost: '5 credits' },
     { action: 'AI stem separation', cost: '500 credits' },
   ];
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/team', label: 'Team' },
-    { path: '/pricing', label: 'Pricing' },
-  ];
-
   return (
-    <div className="min-h-screen">
+    <Layout>
       <SEO
         title="Songram Pricing - Free Plan + Pro Features | AI Music Creator"
-        description="Start creating songs free. Upgrade for unlimited AI generations, custom vocals & priority processing. Plans from $0/month."
+        description="Start free with the full Studio and 50 credits a day. Basic adds the Conductor, stems, every mastering style and no ads; Premium adds 20% off every AI action and live collaboration."
         keywords="songram pricing, free AI music maker, music subscription, AI song generator cost, pro music tools"
         url="https://www.songram.app/pricing"
       />
-      {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'navbar-blur' : 'bg-transparent'
-      }`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <motion.div className="flex items-center space-x-2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-              <Link to="/" className="flex items-center space-x-2">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-xl font-bold text-gradient glow-text font-satoshi">Songram</span>
-              </Link>
-            </motion.div>
-
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link key={link.path} to={link.path} 
-                  className={`text-sm transition-colors ${link.path === '/pricing' ? 'text-primary-400' : 'text-gray-300 hover:text-white'}`}>
-                  {link.label}
-                </Link>
-              ))}
-              <Link to={'https://songram.app/login'} className="btn-primary">Get Started</Link>
-            </div>
-
-            <div className="md:hidden">
-              <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 rounded-xl bg-white/5 text-gray-300">
-                {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div className="md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10"
-              initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-              <div className="px-4 py-6 space-y-4">
-                {navLinks.map((link) => (
-                  <Link key={link.path} to={link.path} onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 ${link.path === '/pricing' ? 'text-primary-400' : 'text-gray-300'}`}>
-                    {link.label}
-                  </Link>
-                ))}
-                <Link to={'https://songram.app/login'} className="w-full btn-primary mt-4 block text-center">
-                  Get Started
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      {/* Main Content */}
-      <main className="pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <PageHero eyebrow="Pricing" title={<>Simple plans, <em>made for making.</em></>} intro="Start free with credits every day, and upgrade for the Conductor, stems and every mastering style. Premium adds live collaboration." align="center" />
+      <div className="pb-20 pt-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          {/* Hero */}
-          <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Choose Your <span className="text-gradient">Plan</span>
-            </h1>
-            <p className="text-gray-400 max-w-xl mx-auto">
-              Flexible pricing for every creator
-            </p>
-          </motion.div>
 
           {/* Pricing Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -302,7 +218,46 @@ const PricingPage: React.FC = () => {
               <p className="text-gray-500">Find the plan that works best for you</p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="sm:hidden">
+              <div role="tablist" aria-label="Plan to compare" className="mb-6 grid grid-cols-3 rounded-full border border-white/10 bg-white/[0.03] p-1">
+                {(['free', 'basic', 'premium'] as const).map((tier) => (
+                  <button
+                    key={tier}
+                    role="tab"
+                    aria-selected={comparedPlan === tier}
+                    onClick={() => setComparedPlan(tier)}
+                    className={`rounded-full py-2 text-sm font-medium capitalize transition-colors ${comparedPlan === tier ? 'bg-primary-500 text-white' : 'text-gray-400'}`}
+                  >
+                    {tier}
+                  </button>
+                ))}
+              </div>
+              {comparisonFeatures.map((section) => (
+                <div key={section.category} className="mb-6">
+                  <p className="mb-2 text-xs uppercase tracking-wider text-gray-500">{section.category}</p>
+                  <ul className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-white/[0.02]">
+                    {section.features.map((feature) => {
+                      const value = feature[comparedPlan];
+                      return (
+                        <li key={feature.name} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                          <span className="text-gray-300">{feature.name}</span>
+                          {typeof value === 'boolean' ? (
+                            value ? <IoCheckmark className="shrink-0 text-primary-400" size={18} aria-label="Included" /> : <span className="text-zinc-600" aria-label="Not included">—</span>
+                          ) : (
+                            <span className="shrink-0 text-right font-medium text-white">{value}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <button onClick={() => { setSelectedPlan(comparedPlan); setShowSignupModal(true); }} className="w-full rounded-full py-3 text-sm font-semibold btn-primary">
+                {comparedPlan === 'free' ? 'Sign up free' : `Subscribe to ${comparedPlan === 'basic' ? 'Basic' : 'Premium'}`}
+              </button>
+            </div>
+
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full min-w-[600px]">
                 <thead>
                   <tr className="border-b border-zinc-800">
@@ -334,7 +289,7 @@ const PricingPage: React.FC = () => {
                               feature.free ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-gray-300 text-sm">{feature.free}</span>
@@ -345,7 +300,7 @@ const PricingPage: React.FC = () => {
                               feature.basic ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-gray-300 text-sm">{feature.basic}</span>
@@ -356,7 +311,7 @@ const PricingPage: React.FC = () => {
                               feature.premium ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-white text-sm font-medium">{feature.premium}</span>
@@ -424,7 +379,7 @@ const PricingPage: React.FC = () => {
                 <span className="text-white">$1 = 375 credits</span> · Top-ups never expire
               </p>
               <p className="text-gray-500">
-                Free: 800/day · Plans: monthly refresh · <span className="text-primary-400">AI mixing & mastering included</span>
+                Free: 50 a day · Plan credits reset and never carry over · <span className="text-primary-400">Premium: 20% off every AI action</span>
               </p>
             </div>
           </motion.div>
@@ -438,64 +393,7 @@ const PricingPage: React.FC = () => {
             </p>
           </motion.div>
         </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <img src="/icon.png" alt="Songram" className="w-8 h-8 rounded-xl" />
-                <span className="text-lg font-bold text-gradient font-satoshi">Songram</span>
-              </div>
-              <p className="text-gray-400 mb-6 max-w-md text-sm">
-                The AI-powered music creation platform where creativity meets technology.
-              </p>
-              <div className="flex space-x-3">
-                <a href="https://instagram.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-pink-400 transition-all">
-                  <IoLogoInstagram size={18} />
-                </a>
-                <a href="https://tiktok.com/@songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <IoLogoTiktok size={18} />
-                </a>
-                <a href="https://x.com/songramapp" target="_blank" rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
-                  <XLogo size={18} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Product</h4>
-              <ul className="space-y-3">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors text-sm">Features</Link></li>
-                <li><Link to="/pricing" className="text-primary-400 text-sm">Pricing</Link></li>
-                <li><Link to="/faq" className="text-gray-400 hover:text-white transition-colors text-sm">FAQ</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
-                <li><Link to="/team" className="text-gray-400 hover:text-white transition-colors text-sm">Team</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-4 text-sm">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</Link></li>
-                <li><Link to="/support" className="text-gray-400 hover:text-white transition-colors text-sm">Support</Link></li>
-                <li><a href="mailto:team@songram.app" className="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Songram. All rights reserved.</p>
-            <p className="text-gray-500 text-sm mt-4 md:mt-0">Made with passion for music creators</p>
-          </div>
-        </div>
-      </footer>
+      </div>
 
       {/* Signup Modal */}
       <AnimatePresence>
@@ -526,7 +424,7 @@ const PricingPage: React.FC = () => {
                   <h3 className="text-xl font-bold text-white mb-2">
                     Join Songram {selectedPlan === 'premium' ? 'Premium' : selectedPlan === 'basic' ? 'Basic' : 'Free'}
                   </h3>
-                  <p className="text-gray-400 mb-6 text-sm">Songram is live in beta. Enter your email for updates and onboarding tips.</p>
+                  <p className="text-gray-400 mb-6 text-sm">Get product updates and onboarding tips in your inbox.</p>
                   
                   <div className="bg-white/5 border border-white/10 rounded-xl p-4 mb-6">
                     <div className="flex items-center gap-2 text-white">
@@ -538,7 +436,7 @@ const PricingPage: React.FC = () => {
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       {selectedPlan === 'premium' ? '$20/month • 10,000 credits' : 
-                       selectedPlan === 'basic' ? '$10/month • 5,000 credits' : 'Free forever • 800 credits/day'}
+                       selectedPlan === 'basic' ? '$10/month • 4,000 credits' : 'Free forever • 50 credits/day'}
                     </p>
                   </div>
                   
@@ -563,7 +461,7 @@ const PricingPage: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </Layout>
   );
 };
 
