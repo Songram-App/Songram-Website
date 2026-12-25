@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@500,600,700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -25,7 +25,7 @@
   
   body {
     @apply antialiased;
-    background: linear-gradient(180deg, #0D0D12 0%, #161621 50%, #0D0D12 100%);
+    background: #09080e;
     color: #f4f4f5;
     min-height: 100vh;
     overflow-x: hidden;
@@ -36,9 +36,63 @@
     max-width: 100vw;
   }
 
+  /* Headlines share the display face; body text stays in Inter. */
+  h1,
+  h2 {
+    font-family: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
 }
 
 @layer components {
+  /* The page behind everything: deep night with soft stage light and a little grain. */
+  .site-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 15% -5%, rgba(136, 99, 237, 0.22), transparent 70%),
+      radial-gradient(45% 35% at 95% 10%, rgba(250, 113, 205, 0.10), transparent 70%),
+      radial-gradient(70% 50% at 50% 110%, rgba(136, 99, 237, 0.10), transparent 70%),
+      #09080e;
+  }
+  .site-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Small uppercase label over a heading. */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-300/80;
+  }
+
+  /* The big headline of a page. */
+  .display-title {
+    @apply font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl;
+  }
+  .display-title em {
+    @apply not-italic;
+    background: linear-gradient(100deg, #c4b5fd 0%, #a084f0 45%, #fa71cd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* A section heading inside a page. */
+  .section-heading {
+    @apply font-display text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl;
+  }
+
+  /* A quiet bordered surface. */
+  .surface {
+    @apply rounded-3xl border border-white/[0.08] bg-white/[0.025];
+  }
+
   /* Glass panel */
   .glass-panel {
     @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
