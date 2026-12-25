@@ -73,14 +73,23 @@
     filter: blur(30px);
     animation: backdrop-drift 38s ease-in-out infinite alternate;
   }
-  .site-backdrop::after {
+  /*
+   * Film grain over the whole page, the backdrop and the artwork alike, so it
+   * reads as texture rather than a pattern. Light specks with transparent
+   * gaps, so it never greys out the dark.
+   */
+  .site-backdrop::after,
+  .site-grain {
     content: '';
-    position: absolute;
-    inset: -100px;
-    opacity: 0.075;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: backdrop-grain 1.2s steps(6) infinite;
+    position: fixed;
+    inset: -120px;
+    pointer-events: none;
+    background-size: 180px 180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: backdrop-grain 0.9s steps(5) infinite;
   }
+  .site-backdrop::after { opacity: 0.2; }
+  .site-grain { z-index: 70; opacity: 0.09; }
   @keyframes backdrop-drift {
     0% { transform: translate3d(0, 0, 0) scale(1); }
     50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
@@ -96,7 +105,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .site-backdrop::before,
-    .site-backdrop::after {
+    .site-backdrop::after,
+    .site-grain {
       animation: none;
     }
   }
@@ -116,6 +126,10 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    /* Gradient text is painted only inside its box; room below keeps descenders (g, y, p) whole. */
+    padding-bottom: 0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* A section heading inside a page. */
@@ -200,6 +214,9 @@
   /* Text gradient */
   .text-gradient {
     @apply bg-gradient-to-r from-primary-400 to-primary-300 bg-clip-text text-transparent;
+    padding-bottom: 0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .glow-text {
@@ -242,7 +259,13 @@
   }
 
   .legal-heading {
-    @apply text-lg font-semibold text-white mb-4 flex items-center gap-2;
+    @apply text-xl font-semibold text-white mb-4 flex items-baseline gap-3;
+  }
+  .legal-text h3 {
+    @apply text-base font-semibold text-white mb-1;
+  }
+  .legal-text strong {
+    @apply font-semibold text-white;
   }
 
   .legal-text {

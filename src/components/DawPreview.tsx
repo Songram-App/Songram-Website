@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   IoAdd,
   IoPause,
@@ -199,6 +199,7 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
   const [dragGhost, setDragGhost] = useState<DragGhostState | null>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [enhancing, setEnhancing] = useState(false);
+  const [showSignup, setShowSignup] = useState(false);
   const graphRef = useRef<EnhanceGraph | null>(null);
 
   const timelineRef = useRef<HTMLDivElement | null>(null);
@@ -333,6 +334,8 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
     window.setTimeout(() => {
       applyEnhance(true);
       setEnhancing(false);
+      // Let them hear it for a moment, then invite them to do it to their own songs.
+      window.setTimeout(() => setShowSignup(true), 2500);
     }, 900);
   }, [applyEnhance, enhanced, enhancing, isPlaying, togglePlayPause]);
 
@@ -656,6 +659,32 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
           </div>
 
         </div>
+
+        <AnimatePresence>
+          {showSignup && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden border-b border-white/[0.07]"
+            >
+              <div className="flex flex-wrap items-center gap-3 bg-gradient-to-r from-primary-500/15 via-fuchsia-500/10 to-transparent px-4 py-3">
+                <IoSparkles className="text-primary-300" aria-hidden />
+                <p className="text-sm text-white/80">
+                  <span className="font-semibold text-white">That's the AI polish.</span> Make an account to enhance your own songs.
+                </p>
+                <div className="ml-auto flex items-center gap-2">
+                  <button type="button" onClick={() => setShowSignup(false)} className="rounded-full px-3 py-1.5 text-xs text-white/55 hover:text-white">
+                    Keep listening
+                  </button>
+                  <a href="https://songram.app/login" className="btn-primary !px-4 !py-1.5 !text-xs">
+                    Sign up free
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[1fr_230px]">
           <div

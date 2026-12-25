@@ -233,7 +233,7 @@ const WelcomePage: React.FC = () => {
       </section>
 
       {/* DAW Preview Section */}
-      <section className="pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
@@ -257,7 +257,7 @@ const WelcomePage: React.FC = () => {
               </div>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-2 text-xs text-white/55">
-              {['Multitrack timeline', 'MIDI & piano roll', 'Beat Maker', 'Sampler', '10 effects', 'Free mastering', 'AI co-producer'].map((chip) => (
+              {['Multitrack timeline', 'MIDI & piano roll', 'Beat Maker', 'Sampler', '10 effects', 'Mastering', 'AI co-producer'].map((chip) => (
                 <li key={chip} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
                   {chip}
                 </li>

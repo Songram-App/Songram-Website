@@ -150,7 +150,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     label: 'Mastering',
     icon: <IoSpeedometer />,
     title: 'Master the song as it plays',
-    intro: 'Give the whole song a finished, release-ready sound, and hear every change live. Mastering is free on every plan.',
+    intro: 'Give the whole song a finished, release-ready sound, and hear every change live. Mastering never costs credits: Free uses the Balanced style, Basic and Premium every style.',
     features: [
       { title: 'Styles and strength', text: 'Choose a mastering style and how strongly to apply it.' },
       { title: 'Master EQ', text: 'Shape the final tone of the whole mix.' },
@@ -165,10 +165,10 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: 'An AI co-producer that follows your lead',
     intro: 'Songram’s AI works with the music you already made. It adds what is missing and leaves your idea at the center.',
     features: [
-      { title: 'The Conductor', text: 'Talk or type to the Studio, for example “make the drums tighter” or “add a bass line in the chorus”, and it makes the edit for you.' },
+      { title: 'The Conductor', text: 'Talk or type to the Studio, for example “make the drums tighter” or “add a bass line in the chorus”, and it makes the edit for you. On Basic and Premium.' },
       { title: 'Parts that fit', text: 'Ask for drums, bass, harmony, melody or texture that match your song’s key, tempo and feel.' },
       { title: 'Sound Lab', text: 'Generate and shape music in real time, then record what you like straight onto a track.' },
-      { title: 'Stem separation', text: 'Split any audio into vocals, drums, bass and other parts, each on its own track.' },
+      { title: 'Stem separation', text: 'Split any audio into vocals, drums, bass and other parts, each on its own track. On Basic and Premium.' },
       { title: 'Lyrics and covers', text: 'Write lyrics with the Lyrics Assistant and create album art with AI when you are ready to publish.' },
     ],
   },
@@ -179,7 +179,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: 'Make it together, then share it',
     intro: 'Bring people into a project, and release the finished song to the Songram feed.',
     features: [
-      { title: 'Live collaboration', text: 'Invite collaborators and edit the same project together, with changes showing up as they happen.' },
+      { title: 'Live collaboration', text: 'On Premium, invite up to 4 people and edit the same project together, with changes showing up as they happen. Guests join on any plan.' },
       { title: 'Share a link', text: 'Send a project link so someone can listen or open it.' },
       { title: 'Publish', text: 'Add a cover and lyrics, then publish the song to your profile and the feed for listeners to discover.' },
     ],
@@ -263,7 +263,7 @@ const StudioGuidePage: React.FC = () => {
     <Layout>
       <SEO
         title="Songram Studio guide: what the DAW can do"
-        description="A guide to the Songram Studio: multitrack arranging, recording, MIDI and instruments, Beat Maker, Sampler, mixing, free mastering, an AI co-producer, live collaboration and keyboard shortcuts."
+        description="A guide to the Songram Studio: multitrack arranging, recording, MIDI and instruments, Beat Maker, Sampler, mixing, mastering, an AI co-producer, live collaboration and keyboard shortcuts."
         keywords="songram studio, online daw, browser daw, ai co-producer, midi editor, beat maker, sampler, mastering"
         url="https://www.songram.app/studio"
       />

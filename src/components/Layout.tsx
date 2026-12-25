@@ -78,6 +78,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div className="relative min-h-screen text-white">
       <div aria-hidden className="site-backdrop" />
+      <div aria-hidden className="site-grain" />
 
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <nav

@@ -98,7 +98,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: 'Is mastering free?',
-    answer: 'Yes. Every mastering style, the strength control and the master EQ are available on every plan, including Free.',
+    answer: 'Yes, mastering never costs credits. Free masters with the Balanced style. Basic and Premium add every style, the strength control and the master EQ.',
     category: 'Studio',
     keywords: ['master', 'mastering', 'free', 'loudness'],
   },
@@ -111,7 +111,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Can I work on a song with other people?',
     answer:
-      'Yes. Invite collaborators to a project and edit it together live, with each change showing up as it happens. You can also send a project link so someone can listen or open it.',
+      'Yes, on Premium. A Premium member can invite up to 4 people into a project, 5 including themselves, and edit it together live, with each change showing up as it happens. The people invited can join on any plan, Free included. Anyone can also send a project link so someone can listen.',
     category: 'Studio',
     keywords: ['collaborate', 'collaboration', 'share', 'together'],
   },
@@ -133,7 +133,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What does the AI co-producer do?',
     answer:
-      'It listens to your arrangement and adds parts that fit its key, tempo and feel. You can also talk or type to the Conductor, for example "make the drums tighter", and it makes the edit in your project.',
+      'It listens to your arrangement and adds parts that fit its key, tempo and feel. You can also talk or type to the Conductor, for example "make the drums tighter", and it makes the edit in your project. The Conductor is on Basic and Premium.',
     category: 'AI',
     keywords: ['ai', 'conductor', 'co-producer', 'assistant', 'voice'],
   },
@@ -147,7 +147,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Can AI write lyrics and make cover art?',
     answer:
-      'Yes. The Lyrics Assistant helps you write and rework lyrics, and AI cover art creates an album cover for your song. Paid plans can also upload their own artwork.',
+      'Yes. The Lyrics Assistant helps you write and rework lyrics, and AI cover art creates an album cover for your song. You can also upload your own artwork.',
     category: 'AI',
     keywords: ['lyrics', 'cover', 'album art', 'artwork'],
   },
@@ -156,11 +156,12 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'How much does Songram cost?',
     answer:
-      'Free is $0 with 100 credits every day. Basic is $10 a month with 5,000 credits, voice, stem separation and no ads. Premium is $20 a month with 10,000 credits, 25% off every AI action, and unused credits that carry over a month. See Pricing for everything each plan includes.',
+      'Free is $0 with 50 credits every day, the full Studio and Balanced mastering. Basic is $10 a month with 4,000 credits, the Conductor by text or voice, stem separation, every mastering style and no ads. Premium is $20 a month with 10,000 credits, 20% off every AI action and live collaboration for up to 5 people. Plan credits do not carry over. See Pricing for everything each plan includes.',
     rich: (
       <>
-        Free is $0 with 100 credits every day. Basic is $10 a month with 5,000 credits, voice, stem separation and no ads. Premium is $20 a
-        month with 10,000 credits, 25% off every AI action, and unused credits that carry over a month. See{' '}
+        Free is $0 with 50 credits every day, the full Studio and Balanced mastering. Basic is $10 a month with 4,000 credits, the Conductor by
+        text or voice, stem separation, every mastering style and no ads. Premium is $20 a month with 10,000 credits, 20% off every AI action
+        and live collaboration for up to 5 people. Plan credits do not carry over. See{' '}
         <Link to="/pricing" className={linkClass}>
           Pricing
         </Link>{' '}
@@ -173,13 +174,13 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What are credits?',
     answer:
-      'Credits pay for AI work. An AI instrumental or a Conductor message costs 5 credits, the Lyrics Assistant 50, AI cover art 300 and stem separation 500. Premium pays 25% less. Editing, mixing and mastering in the Studio never cost credits.',
+      'Credits pay for AI work. An AI instrumental or a Conductor message costs 5 credits, the Lyrics Assistant 50, AI cover art 300 and stem separation 500. Premium pays 20% less. Free gets 50 credits a day and paid plans get theirs each month; unused plan credits do not carry over. Editing, mixing and mastering in the Studio never cost credits.',
     category: 'Plans & credits',
     keywords: ['credits', 'cost', 'usage'],
   },
   {
     question: 'Can I buy more credits?',
-    answer: 'Yes. Top-ups work out to 375 credits per dollar, and top-up credits never expire.',
+    answer: 'Yes, on any plan. Top-ups work out to 375 credits per dollar, and top-up credits never expire. Credits have no cash value.',
     category: 'Plans & credits',
     keywords: ['top up', 'buy credits', 'more credits'],
   },

@@ -1,336 +1,173 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import LegalDoc, { Mail, Points, type LegalSection } from '../components/LegalDoc';
 
-import { motion } from 'framer-motion';
+const UPDATED = 'December 24, 2026';
+const link = 'text-primary-300 underline decoration-primary-400/30 underline-offset-4 hover:decoration-primary-300';
 
-import SEO from '../components/SEO';
-import Layout, { PageHero } from '../components/Layout';
+const sections: LegalSection[] = [
+  {
+    id: 'agreement',
+    title: 'Agreeing to these terms',
+    body: (
+      <>
+        <p>By using Songram, on the web or in the apps, you agree to these terms and to our <Link to="/privacy" className={link}>Privacy Policy</Link>. If you do not agree, please do not use Songram.</p>
+        <p>Songram is a music studio and community: you can make music in the Studio with help from AI, work on projects with other people, publish songs to the feed, and listen, comment, message and tip.</p>
+      </>
+    ),
+  },
+  {
+    id: 'account',
+    title: 'Your account',
+    body: (
+      <>
+        <p>You must be at least 13 to use Songram, and if you are under 18 you need a parent or guardian’s permission. Give accurate information, keep your sign-in secure, and tell us at <Mail /> straight away if someone else uses your account. You are responsible for what happens on your account.</p>
+      </>
+    ),
+  },
+  {
+    id: 'ownership',
+    title: 'Who owns your music',
+    body: (
+      <>
+        <p><strong>You own the music and content you make on Songram, on every plan, Free included.</strong> That covers songs made with the help of Songram’s AI. You can use, release and sell them where you like, as long as they do not use anyone else’s work without permission.</p>
+        <p>To run Songram, you give us a licence to store, process, copy and show your content, and, for songs you publish, to share and stream them to other people. This licence ends when you delete the content or your account, except for copies other people already have, such as changes in shared projects, and backups kept as the Privacy Policy describes.</p>
+        <p>You also let us use content on Songram to train and improve our own AI and the platform. We do not sell your music or give it to anyone else to train their models, and training gives no one else rights to your songs.</p>
+        <p>Only upload songs, recordings, samples or stems you own or have permission to use. The Songram software, design and brand belong to Songram; please do not copy, resell or reverse engineer them.</p>
+      </>
+    ),
+  },
+  {
+    id: 'ai',
+    title: 'Using the AI',
+    body: (
+      <>
+        <p>Songram’s AI is there to help you make music, not to replace you. What it makes can vary in quality, and it may not be unique: someone else could get something similar. Listen to what it makes before you use or share it, and make sure your finished song respects other people’s rights.</p>
+        <p>Do not use the AI to copy a real artist’s voice or recordings without their permission, or to make anything these terms do not allow.</p>
+      </>
+    ),
+  },
+  {
+    id: 'collaboration',
+    title: 'Working together',
+    body: (
+      <>
+        <p>On Premium, the owner of a project can invite up to 4 people into it, 5 people in all. The people invited can join on any plan. Editors can change the project, and viewers can only see and hear it. The owner can change roles and remove people at any time.</p>
+        <p>Unless you agree otherwise between yourselves, the owner of a project decides what happens to it, including publishing it. Each person keeps the rights to what they contributed, so agree on credits and splits with your collaborators before you release a song together. Songram is not part of those agreements.</p>
+        <p>If the owner leaves Premium, live collaboration on their projects stops until they return; the project and everything in it stays.</p>
+      </>
+    ),
+  },
+  {
+    id: 'plans',
+    title: 'Plans and credits',
+    body: (
+      <>
+        <Points
+          items={[
+            <><strong>Free</strong> ($0): 50 credits a day, ads, and mastering with the Balanced style.</>,
+            <><strong>Basic</strong> ($10 a month): 4,000 credits a month, the Conductor, stem separation, every mastering style, and no ads.</>,
+            <><strong>Premium</strong> ($20 a month): 10,000 credits a month, everything in Basic, 20% off every AI action, and live collaboration.</>,
+          ]}
+        />
+        <p>Credits pay for AI actions. Plan credits reset every day on Free and on each renewal on Basic and Premium; <strong>unused plan credits do not carry over</strong>. Credits you buy as top-ups never expire and are used after your plan credits. Credits have no cash value, cannot be transferred or sold, and are not refunded when you cancel, unless the law requires it.</p>
+        <p>Prices, credit amounts and the cost of AI actions are shown on the <Link to="/pricing" className={link}>Pricing</Link> page and in the app, and may change.</p>
+      </>
+    ),
+  },
+  {
+    id: 'payments',
+    title: 'Subscriptions, tips and refunds',
+    body: (
+      <>
+        <p>Subscriptions renew automatically until you cancel. Cancel before your renewal date to avoid the next charge; you keep your plan until the end of the period you paid for. On the web, payments are handled by Stripe. In the apps, they go through the App Store or Google Play and follow their terms.</p>
+        <p>Payments are not refundable except where the law requires, or where we decide case by case, for example for accidental or duplicate charges, or a subscription that was not used. App Store and Google Play purchases are refunded through Apple or Google.</p>
+        <p>Tips go to the artist through Stripe, after Stripe’s fees. Artists need a Stripe payout account to receive tips and are responsible for any taxes on them.</p>
+      </>
+    ),
+  },
+  {
+    id: 'conduct',
+    title: 'Community rules',
+    body: (
+      <>
+        <p>Songram has zero tolerance for objectionable content and abusive users. Do not:</p>
+        <Points
+          items={[
+            'Upload or make content that infringes someone else’s rights',
+            'Harass, bully, threaten or impersonate anyone, or post hate speech',
+            'Post sexual content involving minors, sexually explicit content, graphic violence, or content promoting self-harm or illegal activity',
+            'Spam, scrape, or use bots or automated tools without our permission',
+            'Hack, overload, or reverse engineer Songram or its AI',
+            'Get around plan limits or credits, or resell access to Songram',
+          ]}
+        />
+        <p>You can report any song, comment, message or profile and block any user in the app. We review reports within 24 hours. When content breaks these rules we remove it, and we may suspend or ban the account that posted it without notice.</p>
+        <p>If you believe something on Songram infringes your copyright, email <Mail /> with the work, where it appears on Songram, and your contact details.</p>
+      </>
+    ),
+  },
+  {
+    id: 'stores',
+    title: 'App Store and Google Play',
+    body: (
+      <>
+        <p>If you got Songram from the Apple App Store, these terms are between you and Songram, not Apple. Apple is not responsible for the app, its content, maintenance, support or any claims about it. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you. Your use of the app must also follow the Apple Media Services Terms and Conditions.</p>
+        <p>If you got Songram from Google Play, your use of the app must also follow Google Play’s terms.</p>
+        <p>If you connect Apple Music, playing Apple Music on Songram follows Apple’s terms, and full songs need your own Apple Music subscription.</p>
+      </>
+    ),
+  },
+  {
+    id: 'liability',
+    title: 'Disclaimers and liability',
+    body: (
+      <>
+        <p>We work to keep Songram running well, but it is provided as it is and as available, and it may change, pause for maintenance, or lose a feature. We are not responsible for services run by other companies, such as Apple Music or payment providers.</p>
+        <p>As far as the law allows, Songram is not liable for indirect or consequential losses, and our total liability to you is limited to the amount you paid us. Nothing in these terms limits rights you have that the law does not let us limit.</p>
+      </>
+    ),
+  },
+  {
+    id: 'ending',
+    title: 'Ending your use',
+    body: (
+      <>
+        <p>You can stop using Songram and delete your account at any time: in the app under Settings, then Login, then Delete account, or by emailing <Mail />. We may suspend or close accounts that break these terms, and we may end the service with reasonable notice. If we permanently stop Songram, we may refund prepaid subscription time you have not used.</p>
+      </>
+    ),
+  },
+  {
+    id: 'contact',
+    title: 'Changes and contact',
+    body: (
+      <>
+        <p>We may update these terms, and change the date at the top when we do. Using Songram after a change means you accept the new terms.</p>
+        <p>Questions: <Mail /> · Songram, Vancouver, BC, Canada.</p>
+      </>
+    ),
+  },
+];
 
-const TermsPage: React.FC = () => {
-
-  return (
-    <Layout>
-      <SEO
-        title="Terms of Service - Songram"
-        description="Read Songram's terms of service. Understand your rights and responsibilities when using our music creation platform."
-        keywords="songram terms, music app terms of service, user agreement, platform rules"
-        url="https://www.songram.app/terms"
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Terms of Service",
-          "description": "Songram's terms of service governing the use of our AI-powered music creation platform.",
-          "url": "https://www.songram.app/terms",
-          "inLanguage": "en-US",
-          "isPartOf": {
-            "@type": "WebSite",
-            "name": "Songram",
-            "url": "https://www.songram.app"
-          },
-          "dateModified": "2026-12-21",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Songram",
-            "url": "https://www.songram.app"
-          }
-        }}
-      />
-      <PageHero width="max-w-4xl" eyebrow="Legal" title={<>Terms of <em>Service</em></>} intro="The terms for using Songram. Last updated December 21, 2026." />
-      <div className="pb-20 pt-4 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-
-          {/* Terms Sections */}
-          <div className="space-y-8">
-            {/* Acceptance of Terms */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Acceptance of Terms</h2>
-              
-              <div className="legal-text space-y-4">
-                <p>By accessing or using Songram, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our service.</p>
-                <p>These terms apply to all users of Songram, including musicians, creators, and any other individuals or entities accessing our platform.</p>
-              </div>
-            </motion.section>
-
-            {/* Description of Service */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Description of Service</h2>
-              
-              <p className="legal-text mb-4">Songram is an AI-powered music creation platform that enables users to:</p>
-              
-              <ul className="legal-list mb-4">
-                <li><div className="legal-bullet"></div><span>Create, edit, and produce original music using AI assistance</span></li>
-                <li><div className="legal-bullet"></div><span>Share and collaborate on musical projects</span></li>
-                <li><div className="legal-bullet"></div><span>Access AI-generated musical elements and compositions</span></li>
-                <li><div className="legal-bullet"></div><span>Connect with other musicians and creators</span></li>
-                <li><div className="legal-bullet"></div><span>Discover and interact with music content</span></li>
-              </ul>
-              
-              <p className="legal-text">Our services are provided "as is" and we reserve the right to modify, suspend, or discontinue any part of our service at any time.</p>
-            </motion.section>
-
-            {/* User Accounts */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">User Accounts and Responsibilities</h2>
-              
-              <div className="space-y-6 legal-text">
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Account Creation</h3>
-                  <p>You must provide accurate and complete information when creating your account. You are responsible for maintaining the security of your account credentials.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Age Requirements</h3>
-                  <p>You must be at least 13 years old to use Songram. Users under 18 require parental or guardian consent.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Account Responsibilities</h3>
-                  <ul className="legal-list">
-                    <li><div className="legal-bullet"></div><span>Keep your login information secure</span></li>
-                    <li><div className="legal-bullet"></div><span>Notify us immediately of any unauthorized use</span></li>
-                    <li><div className="legal-bullet"></div><span>Use the service in compliance with all applicable laws</span></li>
-                    <li><div className="legal-bullet"></div><span>Respect other users and their content</span></li>
-                  </ul>
-                </div>
-              </div>
-            </motion.section>
-
-            {/* Intellectual Property */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Intellectual Property and Content Rights</h2>
-                
-                <div className="space-y-6 legal-text">
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-2">Your Content</h3>
-                    <p>You retain ownership of the original music and content you create. By using Songram, you grant us a limited license to host, display, and process your content to provide our services.</p>
-                    <p className="mt-4">You may not upload copyrighted songs, recordings, samples, stems, or other audio unless you own the rights or have explicit permission/license from the rights holder. You are responsible for ensuring any content you upload complies with applicable copyright laws.</p>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-2">AI-Generated Content</h3>
-                    <p>Content generated using our AI tools may be subject to specific licensing terms. You have rights to use AI-assisted creations, but we retain rights to improve our AI models using anonymized data.</p>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-2">Platform Content</h3>
-                    <p>All platform features, software, and underlying technology remain the property of Songram. You may not copy, modify, or reverse engineer our services.</p>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-lg font-semibold text-white mb-2">Copyright Protection</h3>
-                    <p>We respect intellectual property rights. If you believe your copyright has been infringed, please contact us at{' '}
-                      <a href="mailto:team@songram.app" className="text-primary-400 hover:text-primary-300">team@songram.app</a>.
-                    </p>
-                  </div>
-                </div>
-            </motion.section>
-
-            {/* Prohibited Uses */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Prohibited Uses</h2>
-              
-              <p className="legal-text mb-4">You agree not to use Songram for any of the following prohibited activities:</p>
-              
-              <ul className="legal-list mb-4">
-                <li><div className="legal-bullet"></div><span>Upload or create content that infringes on others' intellectual property</span></li>
-                <li><div className="legal-bullet"></div><span>Generate or share harmful, abusive, or illegal content</span></li>
-                <li><div className="legal-bullet"></div><span>Attempt to reverse engineer or hack our AI systems</span></li>
-                <li><div className="legal-bullet"></div><span>Use our service to spam or harass other users</span></li>
-                <li><div className="legal-bullet"></div><span>Violate any applicable laws or regulations</span></li>
-                <li><div className="legal-bullet"></div><span>Impersonate others or provide false information</span></li>
-                <li><div className="legal-bullet"></div><span>Interfere with the normal operation of our platform</span></li>
-                <li><div className="legal-bullet"></div><span>Use automated systems to access our service without permission</span></li>
-              </ul>
-              
-              <p className="text-gray-400 text-sm">Violation of these terms may result in account suspension or termination.</p>
-            </motion.section>
-
-            {/* Community Standards */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Community Standards and Reporting</h2>
-
-              <div className="legal-text space-y-4">
-                <p>Songram has zero tolerance for objectionable content and abusive users. This includes harassment, bullying, hate speech, threats, sexual content involving minors, sexually explicit content, graphic violence, and content that promotes self-harm or illegal activity.</p>
-                <p>You can report any song, comment, message, or profile, and block any user, from within the app. Blocked users cannot message you or interact with your content.</p>
-                <p>We review reports within 24 hours. When content breaks these terms, we remove it and may suspend or permanently ban the user who posted it, without notice.</p>
-              </div>
-            </motion.section>
-
-            {/* AI and Music Generation */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">AI and Music Generation Terms</h2>
-              
-              <div className="space-y-6 legal-text">
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">AI Assistance</h3>
-                  <p>Our AI tools are designed to assist and enhance your creativity, not replace it. The quality and accuracy of AI-generated content may vary.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Training Data</h3>
-                  <p>Our AI models are trained on diverse musical datasets. We strive to ensure our training data respects copyright and licensing requirements.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Content Responsibility</h3>
-                  <p>You are responsible for reviewing AI-generated content before using or sharing it. Ensure all final creations comply with applicable laws and respect others' rights.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Commercial Use</h3>
-                  <p>Commercial use of AI-generated content may be subject to additional licensing terms. Please review our licensing guidelines for commercial applications.</p>
-                </div>
-              </div>
-            </motion.section>
-
-            {/* Disclaimers */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Disclaimers and Limitations</h2>
-              
-              <div className="space-y-6 legal-text">
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Service Availability</h3>
-                  <p>We strive to maintain high service availability but cannot guarantee uninterrupted access. We may perform maintenance or updates that temporarily affect service.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Limitation of Liability</h3>
-                  <p>Songram is not liable for any indirect, incidental, or consequential damages arising from your use of our service. Our total liability is limited to the amount you paid for our services.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">Third-Party Services</h3>
-                  <p>Our platform may integrate with third-party services. We are not responsible for the performance, availability, or content of third-party services.</p>
-                </div>
-              </div>
-            </motion.section>
-
-            {/* App Store */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Apple App Store</h2>
-
-              <div className="legal-text space-y-4">
-                <p>If you downloaded Songram from the Apple App Store, these terms are between you and Songram, not Apple. Apple is not responsible for the app, its content, maintenance, support, or any claims relating to it, and Apple and its subsidiaries are third-party beneficiaries of these terms who may enforce them against you. Your use of the app must also follow the Apple Media Services Terms and Conditions.</p>
-              </div>
-            </motion.section>
-
-            {/* Termination */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Termination</h2>
-              
-              <p className="legal-text mb-4">Either party may terminate these terms at any time:</p>
-              
-              <ul className="legal-list mb-4">
-                <li><div className="legal-bullet"></div><span>You may delete your account at any time, in the mobile app under Settings, then Login, then Delete account, and stop using our service</span></li>
-                <li><div className="legal-bullet"></div><span>We may suspend or terminate accounts that violate these terms</span></li>
-                <li><div className="legal-bullet"></div><span>We may discontinue our service with reasonable notice</span></li>
-              </ul>
-              
-              <p className="legal-text">Upon termination, your access to our service will cease, but these terms will continue to apply to any past use of our service.</p>
-            </motion.section>
-
-            {/* Refunds */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Refunds</h2>
-
-              <div className="legal-text space-y-4">
-                <p>
-                  Payments made for subscriptions are non-refundable, except where required by law or otherwise determined by Songram. Canceling a subscription will stop future charges but will not refund any previous payments, and you will continue to have access to paid features until the end of your current billing period.
-                </p>
-                <p>
-                  Refund requests may be reviewed on a case-by-case basis for accidental purchases, duplicate charges, unauthorized transactions, or if a subscription was purchased but not used. If Songram permanently stops providing the Service, prepaid fees may be refunded on a prorated basis for the unused portion of the subscription term.
-                </p>
-                <p>
-                  To avoid being charged for the next billing cycle, you must cancel your subscription before renewal. Purchases made through the Apple App Store or Google Play are subject to their respective platform refund policies and must be handled directly through those platforms.
-                </p>
-              </div>
-            </motion.section>
-
-            {/* Contact */}
-            <motion.section
-              className="legal-section"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="legal-heading">Contact Information</h2>
-              
-              <div className="legal-text space-y-4">
-                <p>If you have questions about these Terms of Service, please contact us:</p>
-                
-                <div className="bg-white/5 rounded-xl p-4 space-y-2">
-                  <p><strong className="text-white">Legal:</strong>{' '}
-                    <a href="mailto:team@songram.app" className="text-primary-400 hover:text-primary-300">team@songram.app</a>
-                  </p>
-                  <p><strong className="text-white">General:</strong>{' '}
-                    <a href="mailto:team@songram.app" className="text-primary-400 hover:text-primary-300">team@songram.app</a>
-                  </p>
-                </div>
-                
-                <p className="text-gray-500 text-sm mt-6">
-                  These terms may be updated periodically. Continued use of our service after changes constitutes acceptance of the updated terms.
-                </p>
-              </div>
-            </motion.section>
-          </div>
-        </div>
-      </div>
-
-    </Layout>
-  );
-};
+const TermsPage: React.FC = () => (
+  <LegalDoc
+    seo={{
+      title: 'Terms of Service - Songram',
+      description: 'The terms for using Songram: ownership, AI, collaboration, plans, credits and community rules.',
+      keywords: 'songram terms, terms of service, music platform terms, user agreement',
+      url: 'https://www.songram.app/terms',
+    }}
+    title={<>Terms of <em>Service</em></>}
+    updated={UPDATED}
+    intro="The terms for using Songram, in plain words."
+    summary={[
+      { title: 'You own your music', text: 'On every plan, including songs made with Songram’s AI.' },
+      { title: 'Collaborate on Premium', text: 'Up to 5 people in a project; guests join on any plan.' },
+      { title: 'Credits reset', text: 'Plan credits don’t carry over. Top-ups never expire.' },
+      { title: 'Be kind', text: 'Zero tolerance for abuse. Report or block anyone in the app.' },
+    ]}
+    sections={sections}
+  />
+);
 
 export default TermsPage;

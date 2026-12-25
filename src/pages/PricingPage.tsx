@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { IoClose, IoInfinite, IoMusicalNotes, IoPeople, IoSparkles, IoCheckmark, IoText, IoCut, IoFlash, IoRocket } from 'react-icons/io5';
+import { IoClose, IoMusicalNotes, IoPeople, IoSparkles, IoCheckmark, IoText, IoCut, IoFlash, IoRocket } from 'react-icons/io5';
 import validator from 'validator';
 import SEO from '../components/SEO';
 import Layout, { PageHero } from '../components/Layout';
@@ -40,12 +40,13 @@ const PricingPage: React.FC = () => {
       name: 'Free',
       price: '$0',
       period: 'forever',
-      credits: '100 credits/day',
-      description: 'The full Studio with free mastering, plus daily credits to try the AI.',
+      credits: '50 credits a day',
+      description: 'The full Studio, mastering with the Balanced style, and daily credits to try the AI.',
       features: [
-        { text: '100 credits every day', icon: <IoFlash size={16} /> },
-        { text: 'The full Studio and free mastering', icon: <IoMusicalNotes size={16} /> },
-        { text: 'AI instrumentals, lyrics and Conductor chat', icon: <IoSparkles size={16} /> },
+        { text: '50 credits every day', icon: <IoFlash size={16} /> },
+        { text: 'The full Studio, MIDI, Beat Maker and Sampler', icon: <IoMusicalNotes size={16} /> },
+        { text: 'AI instrumentals and the Lyrics Assistant', icon: <IoSparkles size={16} /> },
+        { text: 'Mastering with the Balanced style', icon: <IoCheckmark size={16} /> },
         { text: 'Share to the feed, with ads', icon: <IoPeople size={16} /> },
       ],
       buttonText: 'Start free',
@@ -55,12 +56,13 @@ const PricingPage: React.FC = () => {
       name: 'Basic',
       price: '$10',
       period: 'per month',
-      credits: '5,000 credits',
-      description: 'Everything in Free, plus 5,000 credits a month, voice, stem separation and no ads.',
+      credits: '4,000 credits a month',
+      description: 'Everything in Free, plus the Conductor, stem separation, every mastering style and no ads.',
       features: [
-        { text: '5,000 credits per month', icon: <IoFlash size={16} /> },
-        { text: 'Talk to the Conductor by voice', icon: <IoText size={16} /> },
-        { text: 'Stem separation', icon: <IoCut size={16} /> },
+        { text: '4,000 credits every month', icon: <IoFlash size={16} /> },
+        { text: 'The Conductor, by text or voice', icon: <IoText size={16} /> },
+        { text: 'AI stem separation', icon: <IoCut size={16} /> },
+        { text: 'Every mastering style, strength and EQ', icon: <IoMusicalNotes size={16} /> },
         { text: 'No ads', icon: <IoCheckmark size={16} /> },
       ],
       buttonText: 'Subscribe to Basic',
@@ -70,13 +72,13 @@ const PricingPage: React.FC = () => {
       name: 'Premium',
       price: '$20',
       period: 'per month',
-      credits: '10,000 credits',
-      description: 'Everything in Basic, with twice the credits, 25% off every AI action, and credits that carry over.',
+      credits: '10,000 credits a month',
+      description: 'Everything in Basic, with 10,000 credits, 20% off every AI action, and live collaboration.',
       features: [
-        { text: '10,000 credits per month', icon: <IoRocket size={16} /> },
+        { text: '10,000 credits every month', icon: <IoRocket size={16} /> },
         { text: 'Everything in Basic', icon: <IoCheckmark size={16} /> },
-        { text: '25% off every AI action', icon: <IoSparkles size={16} /> },
-        { text: 'Unused credits carry over a month', icon: <IoInfinite size={16} /> },
+        { text: '20% off every AI action', icon: <IoSparkles size={16} /> },
+        { text: 'Make songs live with up to 4 others', icon: <IoPeople size={16} /> },
       ],
       buttonText: 'Subscribe to Premium',
       popular: true,
@@ -87,9 +89,9 @@ const PricingPage: React.FC = () => {
     {
       category: 'Credits',
       features: [
-        { name: 'Credits', free: '100 a day', basic: '5,000 a month', premium: '10,000 a month' },
-        { name: 'Price of AI actions', free: 'List', basic: 'List', premium: '25% off' },
-        { name: 'Unused credits', free: 'Reset daily', basic: 'Reset monthly', premium: 'Carry over a month' },
+        { name: 'Credits', free: '50 a day', basic: '4,000 a month', premium: '10,000 a month' },
+        { name: 'Price of AI actions', free: 'List', basic: 'List', premium: '20% off' },
+        { name: 'Unused plan credits', free: 'Reset daily', basic: 'Reset monthly', premium: 'Reset monthly' },
         { name: 'Top-ups that never expire', free: true, basic: true, premium: true },
       ]
     },
@@ -97,18 +99,19 @@ const PricingPage: React.FC = () => {
       category: 'Studio',
       features: [
         { name: 'Multitrack Studio, MIDI, Beat Maker, Sampler', free: true, basic: true, premium: true },
-        { name: 'Mixing, effects and mastering', free: true, basic: true, premium: true },
-        { name: 'Live collaboration', free: true, basic: true, premium: true },
+        { name: 'Mixing and effects', free: true, basic: true, premium: true },
+        { name: 'Mastering', free: 'Balanced style', basic: 'Every style', premium: 'Every style' },
+        { name: 'Join a project you are invited to', free: true, basic: true, premium: true },
+        { name: 'Host live collaboration', free: false, basic: false, premium: 'Up to 5 people' },
       ]
     },
     {
       category: 'AI',
       features: [
         { name: 'AI instrumentals and Lyrics Assistant', free: true, basic: true, premium: true },
-        { name: 'Chat with the Conductor', free: true, basic: true, premium: true },
-        { name: 'Talk to the Conductor by voice', free: false, basic: true, premium: true },
-        { name: 'AI stem separation', free: false, basic: true, premium: true },
         { name: 'AI cover art', free: true, basic: true, premium: true },
+        { name: 'The Conductor, by text or voice', free: false, basic: true, premium: true },
+        { name: 'AI stem separation', free: false, basic: true, premium: true },
       ]
     },
     {
@@ -132,11 +135,11 @@ const PricingPage: React.FC = () => {
     <Layout>
       <SEO
         title="Songram Pricing - Free Plan + Pro Features | AI Music Creator"
-        description="Start free with the full Studio and daily credits. Basic adds voice, stems and no ads; Premium adds 25% off every AI action and credits that carry over."
+        description="Start free with the full Studio and 50 credits a day. Basic adds the Conductor, stems, every mastering style and no ads; Premium adds 20% off every AI action and live collaboration."
         keywords="songram pricing, free AI music maker, music subscription, AI song generator cost, pro music tools"
         url="https://www.songram.app/pricing"
       />
-      <PageHero eyebrow="Pricing" title={<>Simple plans, <em>made for making.</em></>} intro="Start free with credits every day, and upgrade when you want more AI. Mastering is included on every plan." align="center" />
+      <PageHero eyebrow="Pricing" title={<>Simple plans, <em>made for making.</em></>} intro="Start free with credits every day, and upgrade for the Conductor, stems and every mastering style. Premium adds live collaboration." align="center" />
       <div className="pb-20 pt-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
 
@@ -245,7 +248,7 @@ const PricingPage: React.FC = () => {
                               feature.free ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-gray-300 text-sm">{feature.free}</span>
@@ -256,7 +259,7 @@ const PricingPage: React.FC = () => {
                               feature.basic ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-gray-300 text-sm">{feature.basic}</span>
@@ -267,7 +270,7 @@ const PricingPage: React.FC = () => {
                               feature.premium ? (
                                 <IoCheckmark className="inline text-primary-400" size={18} />
                               ) : (
-                                <span className="text-zinc-600">,</span>
+                                <span className="text-zinc-600">—</span>
                               )
                             ) : (
                               <span className="text-white text-sm font-medium">{feature.premium}</span>
@@ -335,7 +338,7 @@ const PricingPage: React.FC = () => {
                 <span className="text-white">$1 = 375 credits</span> · Top-ups never expire
               </p>
               <p className="text-gray-500">
-                Free: 100 a day · Premium: 25% off and credits carry over · <span className="text-primary-400">Mastering is free on every plan</span>
+                Free: 50 a day · Plan credits reset and never carry over · <span className="text-primary-400">Premium: 20% off every AI action</span>
               </p>
             </div>
           </motion.div>
@@ -392,7 +395,7 @@ const PricingPage: React.FC = () => {
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       {selectedPlan === 'premium' ? '$20/month • 10,000 credits' : 
-                       selectedPlan === 'basic' ? '$10/month • 5,000 credits' : 'Free forever • 100 credits/day'}
+                       selectedPlan === 'basic' ? '$10/month • 4,000 credits' : 'Free forever • 50 credits/day'}
                     </p>
                   </div>
                   
