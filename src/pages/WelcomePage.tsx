@@ -12,9 +12,7 @@ import CreateSectionVideo from '../assets/videos/Create Section Video_compressed
 import HomeFeedVideo from '../assets/videos/Home Feed Section Video.mp4';
 import SearchSectionVideo from '../assets/videos/Search Section Video.mp4';
 import ProfileSectionVideo from '../assets/videos/Profile Section Video.mp4';
-import StudioDemoVideo from '../assets/videos/songram-studio-demo.mp4';
-import StudioDemoWebm from '../assets/videos/songram-studio-demo.webm';
-import StudioDemoPoster from '../assets/videos/songram-studio-demo-poster.jpg';
+import StudioClips from '../components/StudioClips';
 
 const WelcomePage: React.FC = () => {
   const [showSignupModal, setShowSignupModal] = useState(false);
@@ -277,36 +275,17 @@ const WelcomePage: React.FC = () => {
 
       {/* Studio demo: a real session, recorded in the app */}
       <section className="px-4 pb-20 sm:px-6 lg:px-8" aria-labelledby="studio-demo-title">
-        <div className="mx-auto max-w-4xl">
-          <motion.div className="mb-8 text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="mx-auto max-w-6xl">
+          <motion.div className="mb-10 text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <p className="eyebrow mb-3">See it in action</p>
             <h2 id="studio-demo-title" className="display-title !text-3xl sm:!text-5xl">
               From an idea <em>to a mix</em> in a minute.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-gray-400">
-              A real session in the Songram Studio: ask the Conductor for a beat, then mix, master and refine it.
+              One real session in the Songram Studio, step by step: from an empty project to a mixed beat.
             </p>
           </motion.div>
-          <motion.div
-            className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_30px_80px_rgba(0,0,0,0.5)] sm:rounded-3xl"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <video
-              className="block aspect-video w-full"
-              poster={StudioDemoPoster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="A Songram Studio session: the Conductor makes a lo-fi beat, then the mix is mastered and refined"
-            >
-              <source src={StudioDemoWebm} type="video/webm" />
-              <source src={StudioDemoVideo} type="video/mp4" />
-            </video>
-          </motion.div>
+          <StudioClips />
         </div>
       </section>
 
