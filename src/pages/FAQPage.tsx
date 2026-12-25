@@ -37,6 +37,13 @@ export const FAQ_ITEMS: FAQItem[] = [
     keywords: ['suno', 'udio', 'compare', 'difference'],
   },
   {
+    question: 'Does Songram work with Apple Music?',
+    answer:
+      'Yes. Connect Apple Music, or sign in with it, to share songs, albums and playlists from your library to the feed, with lyrics. Apple Music subscribers hear full tracks in the feed; everyone else hears previews.',
+    category: 'Basics',
+    keywords: ['apple music', 'musickit', 'playlist', 'album', 'share', 'streaming'],
+  },
+  {
     question: 'Who is Songram for?',
     answer:
       'Songwriters, producers, vocalists, beatmakers, indie artists and anyone with an unfinished idea. Beginners can lean on the AI co-producer; experienced producers get a real multitrack DAW with MIDI, effects, mastering and stem separation.',

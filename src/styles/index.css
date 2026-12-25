@@ -331,3 +331,15 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(136, 99, 237, 0.5);
 }
+
+/* Level meter bars in the Studio preview. */
+@keyframes meter {
+  0%, 100% { height: 3px; }
+  50% { height: 14px; }
+}
+.meter-bar {
+  animation: meter 0.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter-bar { animation: none; height: 8px; }
+}

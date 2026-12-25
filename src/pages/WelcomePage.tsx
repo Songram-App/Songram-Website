@@ -241,11 +241,32 @@ const WelcomePage: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="text-center mb-8">
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-medium">Try our studio</p>
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <p className="eyebrow mb-4">Try the Studio</p>
+              <h2 className="section-heading">
+                Press play. <span className="text-gradient">It&apos;s all yours.</span>
+              </h2>
+              <p className="mt-4 text-white/60">
+                A small taste of the real thing. Play the song, mute a part, move the faders, and drag a clip into the assistant.
+              </p>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 p-2 rounded-2xl overflow-hidden">
-              <DawPreview onRequestSignup={() => setShowSignupModal(true)} />
+            <div className="relative">
+              <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 rounded-[3rem] bg-gradient-to-b from-primary-500/25 via-fuchsia-500/10 to-transparent blur-3xl" aria-hidden />
+              <div className="relative rounded-[1.4rem] bg-gradient-to-b from-white/20 via-white/[0.06] to-white/[0.02] p-px shadow-[0_40px_120px_-30px_rgba(124,58,237,0.55)]">
+                <DawPreview onRequestSignup={() => setShowSignupModal(true)} />
+              </div>
+            </div>
+            <ul className="mt-8 flex flex-wrap justify-center gap-2 text-xs text-white/55">
+              {['Multitrack timeline', 'MIDI & piano roll', 'Beat Maker', 'Sampler', '10 effects', 'Free mastering', 'AI co-producer'].map((chip) => (
+                <li key={chip} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 text-center">
+              <Link to="/studio" className="text-sm font-medium text-primary-300 hover:text-primary-200">
+                See everything the Studio can do →
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -364,7 +385,7 @@ const WelcomePage: React.FC = () => {
               <span className="text-gradient block">make your next hit</span>
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-              From first idea to viral moment, Songram is your creative home.
+              From first idea to viral moment, Songram is your creative home. Connect Apple Music to share the songs, albums and playlists you love, too.
             </p>
           </motion.div>
 

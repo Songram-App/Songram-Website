@@ -48,6 +48,24 @@ const formatTime = (seconds: number): string => {
   return `${mins}:${secs}`;
 };
 
+const formatClock = (seconds: number): string => {
+  const safe = Math.max(0, seconds);
+  return `${formatTime(safe)}.${Math.floor((safe % 1) * 10)}`;
+};
+
+/** Three bouncing bars that show a track is sounding. */
+const LevelMeter: React.FC<{ active: boolean }> = ({ active }) => (
+  <span className="flex h-3.5 items-end gap-[2px]" aria-hidden>
+    {[0, 1, 2].map((bar) => (
+      <span
+        key={bar}
+        className={`w-[3px] rounded-full ${active ? 'meter-bar bg-emerald-400' : 'h-[3px] bg-transparent'}`}
+        style={active ? { animationDelay: `${bar * 0.14}s` } : undefined}
+      />
+    ))}
+  </span>
+);
+
 const createWaveform = (seed: number): number[] =>
   Array.from({ length: 30 }, (_, index) => {
     const a = Math.sin(seed * 12 + index * 0.67) * 0.45;
@@ -449,23 +467,44 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
   };
 
   return (
-    <div className="relative rounded-[1.4rem] bg-gradient-to-br from-black to-zinc-950 p-2 sm:p-3 shadow-2xl shadow-black/50">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-16 left-1/3 h-36 w-36 rounded-full bg-purple-500/20 blur-3xl" />
-        <div className="absolute -bottom-20 right-6 h-44 w-44 rounded-full bg-violet-400/10 blur-3xl" />
-      </div>
+    <div className="relative">
+      <div className="relative overflow-hidden rounded-[1.25rem] bg-[#0b0a10]/95 backdrop-blur-xl">
+        {/* Window title bar */}
+        <div className="flex items-center gap-3 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57]/90" />
+            <span className="h-3 w-3 rounded-full bg-[#febc2e]/90" />
+            <span className="h-3 w-3 rounded-full bg-[#28c840]/90" />
+          </span>
+          <span className="mx-auto text-xs font-medium text-white/55">
+            Late Night Drive <span className="text-white/25">· Songram Studio</span>
+          </span>
+          <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+            Live demo
+          </span>
+        </div>
 
-      <div className="relative rounded-[1.1rem] border border-white/10 bg-black/70 backdrop-blur-xl">
-        <div className="flex flex-col gap-3 border-b border-white/10 px-3 py-3 sm:px-4">
+        <div className="flex flex-col gap-3 border-b border-white/[0.07] px-3 py-3 sm:px-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={togglePlayPause}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-primary-500/80"
+              className={`group relative inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition ${
+                isPlaying ? 'bg-gradient-primary shadow-glow' : 'bg-white text-black hover:scale-105'
+              }`}
               aria-label={isPlaying ? 'Pause playback' : 'Play playback'}
             >
-              {isPlaying ? <IoPause size={20} /> : <IoPlay size={20} className="ml-0.5" />}
+              {!isPlaying && <span className="absolute inset-0 animate-ping rounded-full bg-white/30" aria-hidden />}
+              {isPlaying ? <IoPause size={20} /> : <IoPlay size={20} className="relative ml-0.5 text-black" />}
             </button>
+
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/60 px-3.5 py-1.5 font-mono text-sm tabular-nums">
+              <span className="text-white">{formatClock(playheadSeconds)}</span>
+              <span className="hidden text-white/25 sm:inline">/ {formatTime(TIMELINE_SECONDS)}</span>
+              <span className="hidden h-4 w-px bg-white/10 sm:inline-block" />
+              <span className="hidden text-xs text-white/50 sm:inline">120 BPM</span>
+              <span className="hidden text-xs text-white/50 sm:inline">C minor</span>
+            </div>
 
             <button
               type="button"
@@ -520,7 +559,11 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
                   <audio ref={(node) => setTrackAudioRef(track.id, node)} src={track.filePath} />
 
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-sm font-medium text-white">{track.name}</span>
+                    <span className="flex items-center gap-2.5 text-sm font-medium text-white">
+                      <span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-br ${track.colorClass}`} />
+                      {track.name}
+                      <LevelMeter active={isAudible} />
+                    </span>
                     <button
                       type="button"
                       onClick={() => toggleMuteTrack(track.id)}
@@ -623,7 +666,7 @@ const DawPreview: React.FC<DawPreviewProps> = ({ onRequestSignup }) => {
           <aside className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
             <div>
               <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500">Mixer</h3>
-              <p className="mt-1 text-sm text-gray-300">Touch controls tuned for demo mode.</p>
+              <p className="mt-1 text-sm text-gray-300">Balance the parts, or mute one.</p>
             </div>
 
             {tracks.map((track) => (
