@@ -13,6 +13,7 @@ import HomeFeedVideo from '../assets/videos/Home Feed Section Video.mp4';
 import SearchSectionVideo from '../assets/videos/Search Section Video.mp4';
 import ProfileSectionVideo from '../assets/videos/Profile Section Video.mp4';
 import StudioDemoVideo from '../assets/videos/songram-studio-demo.mp4';
+import StudioDemoWebm from '../assets/videos/songram-studio-demo.webm';
 import StudioDemoPoster from '../assets/videos/songram-studio-demo-poster.jpg';
 
 const WelcomePage: React.FC = () => {
@@ -276,7 +277,7 @@ const WelcomePage: React.FC = () => {
 
       {/* Studio demo: a real session, recorded in the app */}
       <section className="px-4 pb-20 sm:px-6 lg:px-8" aria-labelledby="studio-demo-title">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-4xl">
           <motion.div className="mb-8 text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <p className="eyebrow mb-3">See it in action</p>
             <h2 id="studio-demo-title" className="display-title !text-3xl sm:!text-5xl">
@@ -293,8 +294,7 @@ const WelcomePage: React.FC = () => {
             viewport={{ once: true }}
           >
             <video
-              className="block aspect-[16/10] w-full"
-              src={StudioDemoVideo}
+              className="block aspect-video w-full"
               poster={StudioDemoPoster}
               autoPlay
               muted
@@ -302,7 +302,10 @@ const WelcomePage: React.FC = () => {
               playsInline
               preload="metadata"
               aria-label="A Songram Studio session: the Conductor makes a lo-fi beat, then the mix is mastered and refined"
-            />
+            >
+              <source src={StudioDemoWebm} type="video/webm" />
+              <source src={StudioDemoVideo} type="video/mp4" />
+            </video>
           </motion.div>
         </div>
       </section>
