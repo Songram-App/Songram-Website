@@ -104,7 +104,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: 'Can I separate stems?',
-    answer: 'Yes. Stem separation splits any audio into vocals, drums, bass and other parts, each on its own track. It uses credits.',
+    answer: 'Yes, on Basic and Premium. Stem separation splits any audio into vocals, drums, bass and other parts, each on its own track, for 500 credits.',
     category: 'Studio',
     keywords: ['stems', 'split', 'vocals', 'acapella'],
   },
@@ -156,11 +156,11 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'How much does Songram cost?',
     answer:
-      'Free is $0 with 800 credits every day. Basic is $10 a month with 5,000 credits, and Premium is $20 a month with 10,000 credits and faster processing. See Pricing for everything each plan includes.',
+      'Free is $0 with 100 credits every day. Basic is $10 a month with 5,000 credits, voice, stem separation and no ads. Premium is $20 a month with 10,000 credits, 25% off every AI action, and unused credits that carry over a month. See Pricing for everything each plan includes.',
     rich: (
       <>
-        Free is $0 with 800 credits every day. Basic is $10 a month with 5,000 credits, and Premium is $20 a month with 10,000 credits and
-        faster processing. See{' '}
+        Free is $0 with 100 credits every day. Basic is $10 a month with 5,000 credits, voice, stem separation and no ads. Premium is $20 a
+        month with 10,000 credits, 25% off every AI action, and unused credits that carry over a month. See{' '}
         <Link to="/pricing" className={linkClass}>
           Pricing
         </Link>{' '}
@@ -173,7 +173,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What are credits?',
     answer:
-      'Credits pay for AI work. An AI instrumental costs 5 credits, the Lyrics Assistant 50, AI cover art 300 and stem separation 500. Editing, mixing and mastering in the Studio never cost credits.',
+      'Credits pay for AI work. An AI instrumental or a Conductor message costs 5 credits, the Lyrics Assistant 50, AI cover art 300 and stem separation 500. Premium pays 25% less. Editing, mixing and mastering in the Studio never cost credits.',
     category: 'Plans & credits',
     keywords: ['credits', 'cost', 'usage'],
   },

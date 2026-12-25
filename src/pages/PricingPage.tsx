@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { IoClose, IoInfinite, IoMusicalNotes, IoPeople, IoSparkles, IoCheckmark, IoImage, IoText, IoCut, IoFlash, IoRocket } from 'react-icons/io5';
+import { IoClose, IoInfinite, IoMusicalNotes, IoPeople, IoSparkles, IoCheckmark, IoText, IoCut, IoFlash, IoRocket } from 'react-icons/io5';
 import validator from 'validator';
 import SEO from '../components/SEO';
 import Layout, { PageHero } from '../components/Layout';
@@ -40,15 +40,15 @@ const PricingPage: React.FC = () => {
       name: 'Free',
       price: '$0',
       period: 'forever',
-      credits: '800 credits/day',
-      description: 'Start creating with daily credits. Perfect for exploring the platform and light usage.',
+      credits: '100 credits/day',
+      description: 'The full Studio with free mastering, plus daily credits to try the AI.',
       features: [
-        { text: '800 credits per day', icon: <IoFlash size={16} /> },
-        { text: 'No rollover (resets daily)', icon: <IoCheckmark size={16} /> },
-        { text: 'Access all AI features', icon: <IoSparkles size={16} /> },
-        { text: 'Community support', icon: <IoPeople size={16} /> },
+        { text: '100 credits every day', icon: <IoFlash size={16} /> },
+        { text: 'The full Studio and free mastering', icon: <IoMusicalNotes size={16} /> },
+        { text: 'AI instrumentals, lyrics and Conductor chat', icon: <IoSparkles size={16} /> },
+        { text: 'Share to the feed, with ads', icon: <IoPeople size={16} /> },
       ],
-      buttonText: 'Sign Up',
+      buttonText: 'Start free',
       popular: false,
     },
     {
@@ -56,14 +56,12 @@ const PricingPage: React.FC = () => {
       price: '$10',
       period: 'per month',
       credits: '5,000 credits',
-      description: 'Includes Lyric Assistant, voice conversations, album cover generation, full instrumental track generation, real-time music streaming, stem separation, mixing, and mastering tools.',
+      description: 'Everything in Free, plus 5,000 credits a month, voice, stem separation and no ads.',
       features: [
         { text: '5,000 credits per month', icon: <IoFlash size={16} /> },
-        { text: 'Lyric Assistant & voice chat', icon: <IoText size={16} /> },
-        { text: 'Album cover generation', icon: <IoImage size={16} /> },
-        { text: 'Full instrumental tracks', icon: <IoMusicalNotes size={16} /> },
+        { text: 'Talk to the Conductor by voice', icon: <IoText size={16} /> },
         { text: 'Stem separation', icon: <IoCut size={16} /> },
-        { text: 'AI mixing & mastering', icon: <IoSparkles size={16} /> },
+        { text: 'No ads', icon: <IoCheckmark size={16} /> },
       ],
       buttonText: 'Subscribe to Basic',
       popular: false,
@@ -73,14 +71,12 @@ const PricingPage: React.FC = () => {
       price: '$20',
       period: 'per month',
       credits: '10,000 credits',
-      description: 'Everything in Basic, plus higher generation limits, faster processing, priority access to new features, and advanced collaboration tools.',
+      description: 'Everything in Basic, with twice the credits, 25% off every AI action, and credits that carry over.',
       features: [
         { text: '10,000 credits per month', icon: <IoRocket size={16} /> },
         { text: 'Everything in Basic', icon: <IoCheckmark size={16} /> },
-        { text: 'Higher generation limits', icon: <IoInfinite size={16} /> },
-        { text: 'Faster processing', icon: <IoFlash size={16} /> },
-        { text: 'Priority feature access', icon: <IoSparkles size={16} /> },
-        { text: 'Advanced collaboration', icon: <IoPeople size={16} /> },
+        { text: '25% off every AI action', icon: <IoSparkles size={16} /> },
+        { text: 'Unused credits carry over a month', icon: <IoInfinite size={16} /> },
       ],
       buttonText: 'Subscribe to Premium',
       popular: true,
@@ -89,32 +85,37 @@ const PricingPage: React.FC = () => {
 
   const comparisonFeatures = [
     {
-      category: 'Create Music',
+      category: 'Credits',
       features: [
-        { name: 'Monthly credits', free: '800/day', basic: '5,000', premium: '10,000' },
-        { name: 'Daily credit limit', free: '800', basic: 'No limit', premium: 'No limit' },
-        { name: 'AI instrumental tracks', free: true, basic: true, premium: true },
-        { name: 'Lyrics Assistant', free: true, basic: true, premium: true },
-        { name: 'Voice conversations', free: false, basic: true, premium: true },
-        { name: 'Faster processing', free: false, basic: false, premium: true },
+        { name: 'Credits', free: '100 a day', basic: '5,000 a month', premium: '10,000 a month' },
+        { name: 'Price of AI actions', free: 'List', basic: 'List', premium: '25% off' },
+        { name: 'Unused credits', free: 'Reset daily', basic: 'Reset monthly', premium: 'Carry over a month' },
+        { name: 'Top-ups that never expire', free: true, basic: true, premium: true },
       ]
     },
     {
-      category: 'Transform & Edit',
+      category: 'Studio',
       features: [
-        { name: 'AI stem separation', free: true, basic: true, premium: true },
-        { name: 'AI mixing & mastering', free: true, basic: true, premium: true },
-        { name: 'Generation quality presets', free: ',', basic: 'Standard', premium: 'High / Best' },
-        { name: 'Real-time streaming', free: false, basic: true, premium: true },
-        { name: 'Advanced editing tools', free: false, basic: true, premium: true },
+        { name: 'Multitrack Studio, MIDI, Beat Maker, Sampler', free: true, basic: true, premium: true },
+        { name: 'Mixing, effects and mastering', free: true, basic: true, premium: true },
+        { name: 'Live collaboration', free: true, basic: true, premium: true },
       ]
     },
     {
-      category: 'Artwork & Sharing',
+      category: 'AI',
       features: [
-        { name: 'AI cover art generation', free: true, basic: true, premium: true },
-        { name: 'Upload custom cover art', free: false, basic: true, premium: true },
-        { name: 'Priority feature access', free: false, basic: false, premium: true },
+        { name: 'AI instrumentals and Lyrics Assistant', free: true, basic: true, premium: true },
+        { name: 'Chat with the Conductor', free: true, basic: true, premium: true },
+        { name: 'Talk to the Conductor by voice', free: false, basic: true, premium: true },
+        { name: 'AI stem separation', free: false, basic: true, premium: true },
+        { name: 'AI cover art', free: true, basic: true, premium: true },
+      ]
+    },
+    {
+      category: 'Sharing',
+      features: [
+        { name: 'Publish to the feed', free: true, basic: true, premium: true },
+        { name: 'Ad-free', free: false, basic: true, premium: true },
       ]
     },
   ];
@@ -122,7 +123,8 @@ const PricingPage: React.FC = () => {
   const creditCosts = [
     { action: 'AI cover art', cost: '300 credits' },
     { action: 'Lyrics Assistant', cost: '50 credits' },
-    { action: 'AI music track (instrumental)', cost: '5 credits' },
+    { action: 'AI instrumental', cost: '5 credits' },
+    { action: 'Conductor message', cost: '5 credits' },
     { action: 'AI stem separation', cost: '500 credits' },
   ];
 
@@ -130,7 +132,7 @@ const PricingPage: React.FC = () => {
     <Layout>
       <SEO
         title="Songram Pricing - Free Plan + Pro Features | AI Music Creator"
-        description="Start creating songs free. Upgrade for unlimited AI generations, custom vocals & priority processing. Plans from $0/month."
+        description="Start free with the full Studio and daily credits. Basic adds voice, stems and no ads; Premium adds 25% off every AI action and credits that carry over."
         keywords="songram pricing, free AI music maker, music subscription, AI song generator cost, pro music tools"
         url="https://www.songram.app/pricing"
       />
@@ -333,7 +335,7 @@ const PricingPage: React.FC = () => {
                 <span className="text-white">$1 = 375 credits</span> · Top-ups never expire
               </p>
               <p className="text-gray-500">
-                Free: 800/day · Plans: monthly refresh · <span className="text-primary-400">AI mixing & mastering included</span>
+                Free: 100 a day · Premium: 25% off and credits carry over · <span className="text-primary-400">Mastering is free on every plan</span>
               </p>
             </div>
           </motion.div>
@@ -390,7 +392,7 @@ const PricingPage: React.FC = () => {
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       {selectedPlan === 'premium' ? '$20/month • 10,000 credits' : 
-                       selectedPlan === 'basic' ? '$10/month • 5,000 credits' : 'Free forever • 800 credits/day'}
+                       selectedPlan === 'basic' ? '$10/month • 5,000 credits' : 'Free forever • 100 credits/day'}
                     </p>
                   </div>
                   
