@@ -148,9 +148,9 @@ const WelcomePage: React.FC = () => {
       
 
       {/* Hero Section */}
-      <section className={`pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-[90vh] flex flex-col justify-center transition-all duration-300`}>
+      <section className={`pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-[80vh] sm:min-h-[90vh] flex flex-col justify-center transition-all duration-300`}>
         {/* Animated floating album covers background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none [mask-image:linear-gradient(to_bottom,black_65%,transparent)]">
           {/* Gradient overlay to fade out images - lighter to show more */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D12]/50 via-[#0D0D12]/30 to-[#0D0D12]/80 z-10"></div>
           
@@ -288,7 +288,7 @@ const WelcomePage: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider mt-4">Your sound</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider mt-4">Your sound</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Write the melody your way</h4>
                 </div>
                 {/* BPM card — square */}
@@ -304,17 +304,17 @@ const WelcomePage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your tempo</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your tempo</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Set the pace</h4>
                 </div>
               </div>
               <div className="space-y-3 sm:space-y-4 pt-8">
                 {/* Key signature card — square */}
-                <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col aspect-square overflow-hidden">
+                <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 sm:p-5 flex flex-col min-h-[190px] sm:aspect-square sm:overflow-hidden">
                   <div className="flex-1 flex flex-col justify-center">
-                    <div className="text-4xl font-bold text-gradient leading-none mb-1">C♯</div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wider mb-4">Minor</div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="text-3xl sm:text-4xl font-bold text-gradient leading-none mb-1">C♯</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wider mb-3 sm:mb-4">Minor</div>
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-3">
                       {['C♯','D♯','E','F♯','G♯','A','B'].map((n, i) => (
                         <span key={i} className={`text-[10px] px-2 py-0.5 rounded-full border ${i === 0 ? 'border-primary-500/50 text-primary-400 bg-primary-500/10' : 'border-zinc-700 text-gray-500'}`}>
                           {n}
@@ -322,7 +322,7 @@ const WelcomePage: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your key</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your key</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Compose without limits</h4>
                 </div>
                 {/* Spectrum analyzer card — tall */}
@@ -343,7 +343,7 @@ const WelcomePage: React.FC = () => {
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your frequency</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-wider">Your frequency</span>
                   <h4 className="text-sm font-semibold text-white mt-1">Sounds purely yours</h4>
                 </div>
               </div>

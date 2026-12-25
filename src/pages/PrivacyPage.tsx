@@ -7,7 +7,6 @@ const providers: Array<[string, string]> = [
   ['Auth0 (Okta)', 'sign-in and account security'],
   ['Google and Apple', 'optional sign-in with your Google or Apple account'],
   ['Microsoft Azure', 'hosting, file storage, databases, and AI processing (Azure OpenAI) for chat, lyrics and cover art'],
-  ['Google Cloud', 'AI processing for some Conductor planning and recommendation features'],
   ['LiveKit', 'carrying voice and video calls between participants'],
   ['Pusher', 'real-time delivery of messages, activity and live collaboration'],
   ['Apple Push Notification service', 'delivering notifications to iPhone and iPad'],
@@ -75,7 +74,7 @@ const sections: LegalSection[] = [
     title: 'Your data and our AI',
     body: (
       <>
-        <p>Songram’s AI features send what you type, record or upload for them to AI models, which run on Songram’s own servers or with Microsoft Azure and Google Cloud. The apps ask before you use AI for the first time.</p>
+        <p>Songram’s AI features send what you type, record or upload for them to AI models, which run on Songram’s own servers or with Microsoft Azure OpenAI. The apps ask before you use AI for the first time.</p>
         <p>We use the music, projects and AI requests on Songram to train and improve our own AI and the platform experience. We do this only to make Songram better. <strong>We do not sell your data or your music, and we do not hand it to anyone else to train their models.</strong> The providers that run AI features for us process your requests to return results and not for their own purposes.</p>
         <p>What you make stays yours. Training our AI does not give anyone else rights to your songs.</p>
       </>

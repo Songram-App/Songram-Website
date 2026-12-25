@@ -12,6 +12,8 @@ const PricingPage: React.FC = () => {
   const [showThankYou, setShowThankYou] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<'free' | 'basic' | 'premium'>('premium');
+  // On phones the comparison shows one plan at a time.
+  const [comparedPlan, setComparedPlan] = useState<'free' | 'basic' | 'premium'>('premium');
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -216,7 +218,46 @@ const PricingPage: React.FC = () => {
               <p className="text-gray-500">Find the plan that works best for you</p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="sm:hidden">
+              <div role="tablist" aria-label="Plan to compare" className="mb-6 grid grid-cols-3 rounded-full border border-white/10 bg-white/[0.03] p-1">
+                {(['free', 'basic', 'premium'] as const).map((tier) => (
+                  <button
+                    key={tier}
+                    role="tab"
+                    aria-selected={comparedPlan === tier}
+                    onClick={() => setComparedPlan(tier)}
+                    className={`rounded-full py-2 text-sm font-medium capitalize transition-colors ${comparedPlan === tier ? 'bg-primary-500 text-white' : 'text-gray-400'}`}
+                  >
+                    {tier}
+                  </button>
+                ))}
+              </div>
+              {comparisonFeatures.map((section) => (
+                <div key={section.category} className="mb-6">
+                  <p className="mb-2 text-xs uppercase tracking-wider text-gray-500">{section.category}</p>
+                  <ul className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-white/[0.02]">
+                    {section.features.map((feature) => {
+                      const value = feature[comparedPlan];
+                      return (
+                        <li key={feature.name} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                          <span className="text-gray-300">{feature.name}</span>
+                          {typeof value === 'boolean' ? (
+                            value ? <IoCheckmark className="shrink-0 text-primary-400" size={18} aria-label="Included" /> : <span className="text-zinc-600" aria-label="Not included">—</span>
+                          ) : (
+                            <span className="shrink-0 text-right font-medium text-white">{value}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <button onClick={() => { setSelectedPlan(comparedPlan); setShowSignupModal(true); }} className="w-full rounded-full py-3 text-sm font-semibold btn-primary">
+                {comparedPlan === 'free' ? 'Sign up free' : `Subscribe to ${comparedPlan === 'basic' ? 'Basic' : 'Premium'}`}
+              </button>
+            </div>
+
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full min-w-[600px]">
                 <thead>
                   <tr className="border-b border-zinc-800">
