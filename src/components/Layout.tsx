@@ -20,7 +20,7 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; to: string; exter
     links: [
       { label: 'Studio guide', to: '/studio' },
       { label: 'Pricing', to: '/pricing' },
-      { label: 'Download', to: '/#download' },
+      { label: 'Apps', to: '/#download' },
       { label: 'Open Songram', to: APP_URL, external: true },
     ],
   },

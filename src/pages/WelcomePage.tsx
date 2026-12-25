@@ -85,7 +85,7 @@ const WelcomePage: React.FC = () => {
       plays: "23K",
       cover:
         "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo - album cover.jpg",
-      audio: "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo - audio.wav",
+      audio: "https://songramstorageprod.blob.core.windows.net/songram-website-media/Groove Ijo- audio.wav",
     },
     {
       title: "Pink Sounds in Space",
@@ -196,15 +196,6 @@ const WelcomePage: React.FC = () => {
         </div>
 
         <div className="max-w-4xl mx-auto relative z-20 text-center">
-          <motion.p
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-medium tracking-wide text-white/70 backdrop-blur"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-            Studio · Community · AI co-producer
-          </motion.p>
           <motion.h1
             className="display-title mb-7 !leading-[0.98] sm:!text-7xl lg:!text-[6.5rem]"
             initial={{ opacity: 0, y: 20 }}
@@ -640,16 +631,16 @@ const WelcomePage: React.FC = () => {
         >
           <div>
             <p className="eyebrow mb-4">Everywhere you make music</p>
-            <h2 className="section-heading">Take Songram beyond the browser.</h2>
+            <h2 className="section-heading">Coming to your desktop and phone.</h2>
             <p className="mt-4 max-w-md text-white/60">
-              The full studio runs in your browser. The desktop app keeps the instrument bank on your computer, and the phone apps keep
-              your feed, your songs and a pocket studio with you.
+              The full studio runs in your browser today. Apps for macOS, Windows, iPhone, iPad and Android are on the way, bringing
+              your feed, your songs and the Studio with you.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { href: 'https://github.com/Songram-App/Songram-POC/releases/latest/download/Songram-macOS-Apple-Silicon.zip', icon: <IoLogoApple size={22} />, label: 'macOS', note: 'Download for' },
-              { href: 'https://github.com/Songram-App/Songram-POC/releases/latest/download/Songram-Windows-x64-Setup.exe', icon: <IoLogoWindows size={20} />, label: 'Windows', note: 'Download for' },
+              { icon: <IoLogoApple size={22} />, label: 'macOS', note: 'Coming soon' },
+              { icon: <IoLogoWindows size={20} />, label: 'Windows', note: 'Coming soon' },
               { icon: <IoPhonePortrait size={20} />, label: 'iPhone & iPad', note: 'Coming soon' },
               { icon: <IoLogoAndroid size={20} />, label: 'Android', note: 'Coming soon' },
             ].map((item) => {
@@ -662,12 +653,8 @@ const WelcomePage: React.FC = () => {
                   </span>
                 </>
               );
-              return item.href ? (
-                <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="surface flex items-center gap-4 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/[0.05]">
-                  {body}
-                </a>
-              ) : (
-                <div key={item.label} className="surface flex items-center gap-4 p-4 opacity-70" aria-disabled>
+              return (
+                <div key={item.label} className="surface flex items-center gap-4 p-4">
                   {body}
                 </div>
               );

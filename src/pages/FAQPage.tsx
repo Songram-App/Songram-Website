@@ -188,7 +188,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Where can I use Songram?',
     answer:
-      'In any modern browser at songram.app, and in the desktop app for macOS and Windows. iPhone, iPad and Android apps are coming soon. Your projects follow you across devices.',
+      'In any modern browser at songram.app. Apps for macOS, Windows, iPhone, iPad and Android are coming soon, and your projects will follow you across devices.',
     category: 'Apps',
     keywords: ['browser', 'desktop', 'mac', 'windows', 'devices'],
   },
@@ -200,8 +200,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     keywords: ['mobile', 'ios', 'iphone', 'android', 'app store', 'play store'],
   },
   {
-    question: 'What does the desktop app add?',
-    answer: 'The desktop app keeps the instrument bank on your computer, so MIDI tracks play without downloading it, and gives the Studio its own window.',
+    question: 'Is there a desktop app?',
+    answer: 'Desktop apps for macOS and Windows are coming soon. Until then, the full Studio runs in your browser.',
     category: 'Apps',
     keywords: ['desktop', 'download', 'mac', 'windows', 'offline'],
   },

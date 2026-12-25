@@ -42,7 +42,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     icon: <IoDisc />,
     title: 'Open a project and bring in your idea',
     intro:
-      'The Studio is a full multitrack DAW that runs in your browser, in the desktop app and on your phone. Start from an empty project, or from a song you generated or recorded.',
+      'The Studio is a full multitrack DAW that runs right in your browser. Start from an empty project, or from a song you generated or recorded.',
     features: [
       { title: 'Drop files straight in', text: 'Drag audio or MIDI files onto the timeline. Each one lands on its own track, ready to play.' },
       { title: 'Saved as you go', text: 'Projects save to your account automatically, and Cmd/Ctrl + S saves at any moment. Pick up where you left off on any device.' },
