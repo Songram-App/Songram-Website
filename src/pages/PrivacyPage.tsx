@@ -157,7 +157,7 @@ const sections: LegalSection[] = [
     title: 'Your rights',
     body: (
       <>
-        <p>Depending on where you live, you can ask to see, correct, export or delete your information, object to or limit how we use it, and withdraw your consent. To ask, email <Mail />.</p>
+        <p>Depending on where you live, you can ask to see, correct, export or delete your information, object to or limit how we use it, and withdraw your consent. To ask, email <Mail />, and we will reply within 30 days.</p>
       </>
     ),
   },

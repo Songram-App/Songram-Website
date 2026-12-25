@@ -71,7 +71,7 @@ const sections: LegalSection[] = [
           ]}
         />
         <p>Credits pay for AI actions. Plan credits reset every day on Free and on each renewal on Basic and Premium; <strong>unused plan credits do not carry over</strong>. Credits you buy as top-ups never expire and are used after your plan credits. Credits have no cash value, cannot be transferred or sold, and are not refunded when you cancel, unless the law requires it.</p>
-        <p>Prices, credit amounts and the cost of AI actions are shown on the <Link to="/pricing" className={link}>Pricing</Link> page and in the app, and may change.</p>
+        <p>Prices, credit amounts and the cost of AI actions are shown on the <Link to="/pricing" className={link}>Pricing</Link> page and in the app, and may change. If the price of your subscription changes, we will tell you before it applies, and you can cancel before you are charged the new price.</p>
       </>
     ),
   },
