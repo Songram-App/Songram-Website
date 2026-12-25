@@ -20,7 +20,7 @@ const CLIPS = [
   { src: beatClip, poster: beatPoster, title: 'The beat lands', text: 'The generated beat drops onto your timeline, ready to play and edit.' },
   { src: masterClip, poster: masterPoster, title: 'Mix and master', text: 'Pick a master style and hear it live on the whole song.' },
   { src: drumsClip, poster: drumsPoster, title: 'Program drums', text: 'Tap a pattern into the Beat Maker and play it back straight away.' },
-  { src: refineClip, poster: refinePoster, title: 'Refine with the Conductor', text: 'Ask for punchier drums and a little reverb, and it adds the effects.' },
+  { src: refineClip, poster: refinePoster, title: 'Refine with the Conductor', text: 'Ask for punchier drums and it makes the change, then tells you exactly what it did.' },
 ];
 
 /** A silent looping clip that only plays while it is on screen. */
